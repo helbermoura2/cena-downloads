@@ -1,6 +1,6 @@
 {
-  "versionCode": 60,
-  "versionName": "2.2.0-beta20",
-  "apkUrl": "https://raw.githubusercontent.com/helbermoura2/cena-downloads/mosaico-tv/MosaicoTV-2.2.0-beta20.apk",
-  "sha256": "a55144b2cdfc28d3991d3822046ecd9a404374211a6ca13cb730fa49ce999285"
+  "versionCode": 62,
+  "versionName": "2.2.0-beta21",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta21/MosaicoTV-2.2.0-beta21.apk",
+  "sha256": "1b4c439a95dcc69afbecae0ae09d0960a4fad01c557abac9007ae217d75e95ef"
 }
