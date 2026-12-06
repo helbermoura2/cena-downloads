@@ -1,3 +1,3 @@
-CENA IA 0.28.33
-source=cdffd95036d58ce9b4d5945703b6f2b65a50505f
-Logos transparentes no cabeçalho e no cartão da Home.
+CENA IA 0.28.34
+source=a9d40138b035d2ed396f6b171d5974c29d2ac614
+100 melhores filmes e séries no Descobrir e botão Ver trailer na sinopse.
