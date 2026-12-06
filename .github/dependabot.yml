@@ -1,0 +1,16 @@
+# Dependabot — CENA IA
+# Atualizações automáticas das GitHub Actions usadas no build do CENA.
+# As versões atuais no repo: actions/checkout@v4, actions/setup-java@v4,
+# gradle/actions/setup-gradle@v4 e android-actions/setup-android@v3.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    allow:
+      - dependency-name: "actions/checkout"
+      - dependency-name: "actions/setup-java"
+      - dependency-name: "gradle/actions/setup-gradle"
+      - dependency-name: "android-actions/setup-android"
