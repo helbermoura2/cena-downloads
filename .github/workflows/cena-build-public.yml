@@ -23,7 +23,7 @@ jobs:
             exit 1
           fi
       - name: Baixar revisão privada do CENA
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: helbermoura2/teclado-br
           ref: '798a70928b44c5e089d4fab43a22a6912b08c959'
