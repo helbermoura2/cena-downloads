@@ -1,6 +1,6 @@
 {
-  "versionCode": 80,
-  "versionName": "2.2.0-beta39-cobalt",
-  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta39/MosaicoTV-2.2.0-beta39.apk",
-  "sha256": "1769f9d8a69f4966b17000d9a1270eec7cff3688ec00616d4f3efbd6ca70c42b"
+  "versionCode": 81,
+  "versionName": "2.2.0",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0/MosaicoTV-2.2.0.apk",
+  "sha256": "16d37ec9652923b0b8b9c977a2f75cd1ef6329057e29a5131434490de179d8a4"
 }
