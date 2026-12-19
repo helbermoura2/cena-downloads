@@ -1,4 +1,3 @@
-CENA IA 0.28.36
-source=a22ef75c01893b9dfca67836b077884020dbbdd3
-Rodada 1: primário lavanda único, alvos de 44px, piso de 11px, processando no botão, skeleton de grade e indicador deslizante da navegação.
-# rebuild 2026-12-19: assert OK (N tests) aceita 2 marcadores
+CENA IA 0.28.37
+source=34c52adb30ff11a30235dbcf13005b315475409c
+Logo animado de volta: triângulo do cabeçalho e emblema da Home com o loop contínuo e a fumaça roxa; imagem parada só com movimento reduzido.
