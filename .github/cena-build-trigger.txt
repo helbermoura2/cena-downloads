@@ -1,3 +1,3 @@
 CENA IA 0.28.36
-source=84ffae7492753f27179e21017ff2d2516ed189eb
+source=1a6dd71345c4ab8f75026461fba527c31260c9f0
 Rodada 1: primário lavanda único, alvos de 44px, piso de 11px, processando no botão, skeleton de grade e indicador deslizante da navegação.
