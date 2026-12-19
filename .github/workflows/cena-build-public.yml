@@ -156,13 +156,7 @@ jobs:
           disable-animations: true
           working-directory: source/cena/android
           script: |
-            if ! bash /tmp/cena-native-tests.sh; then
-              if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then
-                touch /tmp/cena-emu-died
-                echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'
-              fi
-              exit 1
-            fi
+            if ! bash /tmp/cena-native-tests.sh; then if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then touch /tmp/cena-emu-died; echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'; fi; exit 1; fi
             timeout 60s adb shell run-as app.cena.mobile sh -c '"mkdir -p files; echo preserve > files/cena-coexistence"'
             timeout 180s adb install /tmp/cena-test-next.apk
             timeout 120s adb shell am start -W -n app.cena.mobile.next/app.cena.MainActivity
@@ -200,13 +194,7 @@ jobs:
           disable-animations: true
           working-directory: source/cena/android
           script: |
-            if ! bash /tmp/cena-native-tests.sh; then
-              if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then
-                touch /tmp/cena-emu-died
-                echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'
-              fi
-              exit 1
-            fi
+            if ! bash /tmp/cena-native-tests.sh; then if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then touch /tmp/cena-emu-died; echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'; fi; exit 1; fi
             timeout 60s adb shell run-as app.cena.mobile sh -c '"mkdir -p files; echo preserve > files/cena-coexistence"'
             timeout 180s adb install /tmp/cena-test-next.apk
             timeout 120s adb shell am start -W -n app.cena.mobile.next/app.cena.MainActivity
