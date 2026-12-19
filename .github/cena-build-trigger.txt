@@ -1,3 +1,3 @@
 CENA IA 0.28.37
-source=b995fd8dcb7d54f6f45fb6e47bc6bfd727c23183
+source=50f99fa7e55234ea83083f2c4d8ee24049043403
 Logo animado de volta: triângulo do cabeçalho e emblema da Home com o loop contínuo e a fumaça roxa; imagem parada só com movimento reduzido.
