@@ -2,6 +2,18 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.36
+
+- Rodada 1 visual: primário lavanda único com contraste aprovado, alvos de toque de 44px e piso tipográfico de 11px.
+- Botões mostram o trabalho dentro deles (analisando, buscando, salvando, gerando a imagem do Story); grades carregam com skeleton violeta; indicador da navegação inferior desliza entre as abas.
+- Limpeza: README da fonte atualizado, AGENTS.md do CENA e notas da versão.
+- Fonte: revisão `7afd6ccafdb7e0e1b577ee64f24e2eb876404af3` de `helbermoura2/teclado-br`.
+
+## 0.28.35
+
+- Cartão de trailer na sinopse e texto mais legível; busca pelo título e ano quando o catálogo não traz vídeo ou o trailer sai do ar.
+- Fonte: revisão `798a70928b44c5e089d4fab43a22a6912b08c959` de `helbermoura2/teclado-br`.
+
 ## 0.28.34
 
 - 100 melhores filmes e séries no Descobrir, por nota IMDb via Cinemeta.
