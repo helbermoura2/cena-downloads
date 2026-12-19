@@ -132,6 +132,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Testar Android e instalação sobre versão anterior
+        timeout-minutes: 30
         if: env.CENA_NATIVE_BASE == ''
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -139,7 +140,7 @@ jobs:
           arch: x86_64
           target: google_apis
           emulator-boot-timeout: 180
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 4096 -partition-size 4096
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 4096 -partition-size 8192
           disable-animations: true
           working-directory: source/cena/android
           script: |
