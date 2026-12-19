@@ -2,6 +2,11 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.38
+
+- Leva 1 do premium VIP: acabamento e base segura; build release assinado com shrink (não-debuggable), atualização com progresso e retomada, logo sem decode duplicado e CSP mais fechada (`form-action 'self'`).
+- Fonte: revisão `c705ca8f17ca58ac10ff967a4213bdba59706488` de `helbermoura2/teclado-br`.
+
 ## 0.28.37
 
 - O logo voltou a ser animado: o triângulo do cabeçalho e o emblema da Home exibem o loop contínuo com a fumaça roxa, como antes. A imagem parada aparece só quando o aparelho pede movimento reduzido nas acessibilidades. Nada mais mudou em relação à 0.28.36.
