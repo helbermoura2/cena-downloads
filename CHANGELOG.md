@@ -2,6 +2,10 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.43
+
+- Fonte: revisão `9bbce6fa52db4bf9d4765a56762105a9a7e38907` de `helbermoura2/teclado-br`.
+
 ## 0.28.42
 
 - Leva 1 do premium VIP: acabamento e base segura; build release assinado com shrink (não-debuggable), atualização com progresso e retomada, logo sem decode duplicado e CSP mais fechada (`form-action 'self'`).
