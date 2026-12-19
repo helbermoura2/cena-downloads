@@ -1,3 +1,3 @@
 CENA IA 0.28.41
-source=d4dd2a2868f003914163f78d6d1bf9f227bc3cc
+source=d4dd2a2868f003914163f78d6d18bf9f227bc9cc
 Leva 1 do premium VIP: acabamento e base segura; build release assinado com shrink (não-debuggable), atualização com progresso e retomada, logo sem decode duplicado e CSP mais fechada.
