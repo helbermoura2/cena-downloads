@@ -16,7 +16,7 @@ No aplicativo, acesse Conectar → Atualizações do CENA para verificar futuras
 
 ## Streaming
 
-A disponibilidade de streaming no Brasil usa TMDB e JustWatch e requer uma chave de API v3 configurada no aplicativo.
+A disponibilidade de streaming no Brasil usa TMDB e JustWatch e requer uma chave de API v3 configurada no aparelho.
 
 ## Como reportar problemas
 
