@@ -7,7 +7,7 @@ Histórico das versões publicadas neste repositório de distribuição.
 - Rodada 1 visual: primário lavanda único com contraste aprovado, alvos de toque de 44px e piso tipográfico de 11px.
 - Botões mostram o trabalho dentro deles (analisando, buscando, salvando, gerando a imagem do Story); grades carregam com skeleton violeta; indicador da navegação inferior desliza entre as abas.
 - Limpeza: README da fonte atualizado, AGENTS.md do CENA e notas da versão.
-- Fonte: revisão `84ffae7492753f27179e21017ff2d2516ed189eb` de `helbermoura2/teclado-br`.
+- Fonte: revisão `1a6dd71345c4ab8f75026461fba527c31260c9f0` de `helbermoura2/teclado-br`.
 
 ## 0.28.35
 
