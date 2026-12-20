@@ -13,7 +13,7 @@ jobs:
     env:
       CENA_NATIVE_BASE: ''
       CENA_MAVEN_CENTRAL_URL: https://maven-central.storage-download.googleapis.com/maven2
-    steps:
+      steps:
       - name: Verificar acesso privado
         env:
           PRIVATE_ACCESS: ${{ secrets.CENA_PRIVATE_ACCESS }}
@@ -245,12 +245,12 @@ jobs:
             timeout 60s adb shell dumpsys activity activities > /tmp/cena-resumed.txt
             python3 -c "from pathlib import Path; import re; assert re.search(r'(?:topResumedActivity|mResumedActivity).*app[.]cena[.]mobile[.]next', Path('/tmp/cena
       - name: Reprovar repetição do teste Android sem marcador de morte do emulador
-       if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure' && steps.cena-emu-retry-died-check.outputs.died != 'true'
+        if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure' && steps.cena-emu-retry-died-check.outputs.died != 'true'
         run: |
           echo 'Repetição do Teste Android falhou com o emulador vivo (sem /tmp/cena-emu-died); falha real, sem segunda repetição.'
           exit 1
       - name: Reprovar teste Android sem repetir falha real
-       if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure' && steps.cena-emu-died-check.outputs.died != 'true'
+        if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure' && steps.cena-emu-died-check.outputs.died != 'true'
         run: |
           echo 'Teste Android falhou com o emulador vivo (sem /tmp/cena-emu-died); falha real, sem repetição.'
           exit 1
