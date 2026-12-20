@@ -1,5 +1,5 @@
 CENA IA 0.28.46
-source=ec9297e83ec392c550a7ea12c86af43b56f78bf0
+source=4e319ce0e63130d6d481ae88a349a32d6b7ecd6d
 Leva 1 do premium VIP: acabamento e base segura; build release assinado com shrink (não-debuggable), atualização com progresso e retomada, logo sem decode duplicado e CSP mais fechada.
 Build com emulador -cores 2 e segunda repetição após morte do emulador.
 Novo disparo após correção da indentação YAML do workflow (linha 16).
