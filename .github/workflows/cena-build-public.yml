@@ -14,315 +14,315 @@ jobs:
       CENA_NATIVE_BASE: ''
       CENA_MAVEN_CENTRAL_URL: https://maven-central.storage-download.googleapis.com/maven2
       steps:
-        - name: Verificar acesso privado
-          env:
-            PRIVATE_ACCESS: ${{ secrets.CENA_PRIVATE_ACCESS }}
-          run: |
-            if [ -z "$PRIVATE_ACCESS" ]; then
-              echo 'Configure o segredo CENA_PRIVATE_ACCESS neste repositório.'
-              exit 1
-            fi
-        - name: Baixar revisão privada do CENA
-          uses: actions/checkout@v4
-          with:
-            repository: helbermoura2/teclado-br
-            ref: '9bbce6fa52db4bf9d4765a56762105a9a7e38907'
-            token: ${{ secrets.CENA_PRIVATE_ACCESS }}
-            persist-credentials: false
-            path: source
-        - name: Liberar espaço no executor temporário
-          run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk
-        - uses: actions/setup-node@v4
-          with:
-            node-version: '24'
-        - uses: actions/setup-java@v4
-          with:
-            distribution: temurin
-            java-version: '17'
-        - uses: android-actions/setup-android@v3
-          with:
-            packages: platform-tools
-            log-accepted-android-sdk-licenses: false
-        - uses: gradle/actions/setup-gradle@v4
-          with:
-            gradle-version: '8.11.1'
-        - name: Testar código e navegação
-          working-directory: source/cena
-          run: |
-            npm run check
-            npm test
-            node scripts/check-cover-identification.mjs
-            python3 -m venv /tmp/cena-browser
-            /tmp/cena-browser/bin/pip install --quiet playwright pyyaml pillow
-            /tmp/cena-browser/bin/python scripts/check-navigation-browser.py
-            /tmp/cena-browser/bin/python scripts/check-premium-browser.py
-            /tmp/cena-browser/bin/python scripts/check-recent-history-browser.py
-            /tmp/cena-browser/bin/python scripts/check-streaming-browser.py
-            /tmp/cena-browser/bin/python scripts/check-trailer-browser.py
-            /tmp/cena-browser/bin/python scripts/check-online-ai-browser.py
-            /tmp/cena-browser/bin/python scripts/check-camera-ai-browser.py
-            /tmp/cena-browser/bin/python scripts/check-settings-controls-browser.py
-        - name: Executar validação completa no navegador
-          run: |
-            /tmp/cena-browser/bin/python -c "import yaml,pathlib; d=yaml.safe_load(pathlib.Path('source/.github/workflows/cena-browser-qa.yml').read_text()); s=next(x['run'] for x in d['jobs']['mobile-search']['steps'] if x.get('name')=='Search SISU online and save to the local watchlist'); pathlib.Path('/tmp/cena-browser-qa.sh').write_text(s)"
-            cd source/cena
-            bash /tmp/cena-browser-qa.sh
-        - name: Preparar SDK e modelos
-          if: env.CENA_NATIVE_BASE == ''
-          run: |
-            sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.0.13004108'
-            python3 source/cena/scripts/prepare-vision-model.py
-            git clone --filter=blob:none --no-checkout https://github.com/ggml-org/llama.cpp.git /tmp/cena-llama
-            git -C /tmp/cena-llama fetch --depth 1 origin 0ec4027a2a0183de87c007069adddc06e665f7de
-            git -C /tmp/cena-llama checkout --detach FETCH_HEAD
-            mkdir -p source/cena/android/app/src/main/assets/licenses
-            cp /tmp/cena-llama/LICENSE source/cena/android/app/src/main/assets/licenses/llama.cpp.txt
-            bash source/cena/scripts/build-local-ai.sh source/cena /tmp/cena-llama
-            bash source/cena/scripts/trim-native.sh source/cena
-        - name: Preparar binários nativos idênticos da versão validada
-          if: env.CENA_NATIVE_BASE != ''
-          env:
-            CENA_PRIVATE_ACCESS: ${{ secrets.CENA_PRIVATE_ACCESS }}
-          run: |
-            sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.0.13004108'
-            curl -fL --retry 3 'https://github.com/helbermoura2/cena-downloads/releases/download/v0.28.4/CENA-0.28.4.apk' -o /tmp/cena-native-base.apk
-            python3 source/cena/scripts/prepare-web-update-native.py /tmp/cena-native-base.apk
-        - name: Obter assinatura e versão anterior para teste
-          env:
-            GH_TOKEN: ${{ secrets.CENA_PRIVATE_ACCESS }}
-          run: |
-            mkdir -p "$RUNNER_TEMP/cena-signing" /tmp/cena-previous
-            gh release download cena-internal-signing --repo helbermoura2/teclado-br --pattern cena-preview.keystore --dir "$RUNNER_TEMP/cena-signing"
-            chmod 600 "$RUNNER_TEMP/cena-signing/cena-preview.keystore"
-            gh release download cena-v0.7.2 --repo helbermoura2/teclado-br --pattern CENA-0.7.2.apk --dir /tmp/cena-previous
-        - name: Configurar réplica Maven no Gradle do executor
-          run: |
-            mkdir -p "$GRADLE_USER_HOME/init.d"
-            cat > "$GRADLE_USER_HOME/init.d/cena-maven.gradle" <<'GRADLE'
-            gradle.beforeSettings { settings ->
-              [settings.pluginManagement.repositories, settings.dependencyResolutionManagement.repositories].each { repositories ->
-                repositories.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).all { repository ->
-                  if (repository.name == 'MavenRepo') {
-                    repository.url = System.getenv('CENA_MAVEN_CENTRAL_URL')
+          - name: Verificar acesso privado
+            env:
+              PRIVATE_ACCESS: ${{ secrets.CENA_PRIVATE_ACCESS }}
+            run: |
+              if [ -z "$PRIVATE_ACCESS" ]; then
+                echo 'Configure o segredo CENA_PRIVATE_ACCESS neste repositório.'
+                exit 1
+              fi
+          - name: Baixar revisão privada do CENA
+            uses: actions/checkout@v4
+            with:
+              repository: helbermoura2/teclado-br
+              ref: '9bbce6fa52db4bf9d4765a56762105a9a7e38907'
+              token: ${{ secrets.CENA_PRIVATE_ACCESS }}
+              persist-credentials: false
+              path: source
+          - name: Liberar espaço no executor temporário
+            run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk
+          - uses: actions/setup-node@v4
+            with:
+              node-version: '24'
+          - uses: actions/setup-java@v4
+            with:
+              distribution: temurin
+              java-version: '17'
+          - uses: android-actions/setup-android@v3
+            with:
+              packages: platform-tools
+              log-accepted-android-sdk-licenses: false
+          - uses: gradle/actions/setup-gradle@v4
+            with:
+              gradle-version: '8.11.1'
+          - name: Testar código e navegação
+            working-directory: source/cena
+            run: |
+              npm run check
+              npm test
+              node scripts/check-cover-identification.mjs
+              python3 -m venv /tmp/cena-browser
+              /tmp/cena-browser/bin/pip install --quiet playwright pyyaml pillow
+              /tmp/cena-browser/bin/python scripts/check-navigation-browser.py
+              /tmp/cena-browser/bin/python scripts/check-premium-browser.py
+              /tmp/cena-browser/bin/python scripts/check-recent-history-browser.py
+              /tmp/cena-browser/bin/python scripts/check-streaming-browser.py
+              /tmp/cena-browser/bin/python scripts/check-trailer-browser.py
+              /tmp/cena-browser/bin/python scripts/check-online-ai-browser.py
+              /tmp/cena-browser/bin/python scripts/check-camera-ai-browser.py
+              /tmp/cena-browser/bin/python scripts/check-settings-controls-browser.py
+          - name: Executar validação completa no navegador
+            run: |
+              /tmp/cena-browser/bin/python -c "import yaml,pathlib; d=yaml.safe_load(pathlib.Path('source/.github/workflows/cena-browser-qa.yml').read_text()); s=next(x['run'] for x in d['jobs']['mobile-search']['steps'] if x.get('name')=='Search SISU online and save to the local watchlist'); pathlib.Path('/tmp/cena-browser-qa.sh').write_text(s)"
+              cd source/cena
+              bash /tmp/cena-browser-qa.sh
+          - name: Preparar SDK e modelos
+            if: env.CENA_NATIVE_BASE == ''
+            run: |
+              sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.0.13004108'
+              python3 source/cena/scripts/prepare-vision-model.py
+              git clone --filter=blob:none --no-checkout https://github.com/ggml-org/llama.cpp.git /tmp/cena-llama
+              git -C /tmp/cena-llama fetch --depth 1 origin 0ec4027a2a0183de87c007069adddc06e665f7de
+              git -C /tmp/cena-llama checkout --detach FETCH_HEAD
+              mkdir -p source/cena/android/app/src/main/assets/licenses
+              cp /tmp/cena-llama/LICENSE source/cena/android/app/src/main/assets/licenses/llama.cpp.txt
+              bash source/cena/scripts/build-local-ai.sh source/cena /tmp/cena-llama
+              bash source/cena/scripts/trim-native.sh source/cena
+          - name: Preparar binários nativos idênticos da versão validada
+            if: env.CENA_NATIVE_BASE != ''
+            env:
+              CENA_PRIVATE_ACCESS: ${{ secrets.CENA_PRIVATE_ACCESS }}
+            run: |
+              sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.0.13004108'
+              curl -fL --retry 3 'https://github.com/helbermoura2/cena-downloads/releases/download/v0.28.4/CENA-0.28.4.apk' -o /tmp/cena-native-base.apk
+              python3 source/cena/scripts/prepare-web-update-native.py /tmp/cena-native-base.apk
+          - name: Obter assinatura e versão anterior para teste
+            env:
+              GH_TOKEN: ${{ secrets.CENA_PRIVATE_ACCESS }}
+            run: |
+              mkdir -p "$RUNNER_TEMP/cena-signing" /tmp/cena-previous
+              gh release download cena-internal-signing --repo helbermoura2/teclado-br --pattern cena-preview.keystore --dir "$RUNNER_TEMP/cena-signing"
+              chmod 600 "$RUNNER_TEMP/cena-signing/cena-preview.keystore"
+              gh release download cena-v0.7.2 --repo helbermoura2/teclado-br --pattern CENA-0.7.2.apk --dir /tmp/cena-previous
+          - name: Configurar réplica Maven no Gradle do executor
+            run: |
+              mkdir -p "$GRADLE_USER_HOME/init.d"
+              cat > "$GRADLE_USER_HOME/init.d/cena-maven.gradle" <<'GRADLE'
+              gradle.beforeSettings { settings ->
+                [settings.pluginManagement.repositories, settings.dependencyResolutionManagement.repositories].each { repositories ->
+                  repositories.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).all { repository ->
+                    if (repository.name == 'MavenRepo') {
+                      repository.url = System.getenv('CENA_MAVEN_CENTRAL_URL')
+                    }
                   }
                 }
               }
-            }
-            GRADLE
-        - name: Compilar testes Android
-          if: env.CENA_NATIVE_BASE == ''
-          working-directory: source/cena/android
-          env:
-            CENA_KEYSTORE_PATH: ${{ runner.temp }}/cena-signing/cena-preview.keystore
-          run: |
-            gradle --no-daemon -PcenaAbi=x86_64 assembleDebug assembleDebugAndroidTest
-            cp app/build/outputs/apk/debug/app-debug.apk /tmp/cena-test-standard.apk
-            gradle --no-daemon -PcenaAbi=x86_64 -PcenaEdition=next assembleDebug
-            cp app/build/outputs/apk/debug/app-debug.apk /tmp/cena-test-next.apk
-            cp /tmp/cena-test-standard.apk app/build/outputs/apk/debug/app-debug.apk
-        - name: Preparar modelo para teste Android
-          if: env.CENA_NATIVE_BASE == ''
-          run: |
-            curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf?download=true' -o /tmp/cena-smoke.gguf
-            echo '9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031  /tmp/cena-smoke.gguf' | sha256sum -c -
-            /tmp/cena-browser/bin/python -c "import yaml,re,pathlib; p='source/.github/workflows/cena-vision-qa.yml'; d=yaml.safe_load(pathlib.Path(p).read_text()); j=d.get('jobs') or {}; assert 'local-model' in j, p+': job local-model ausente; jobs='+str(sorted(j)); s=next(x['with']['script'] for x in j['local-model']['steps'] if str(x.get('uses','')).startswith('reactivecircus/android-emulator-runner@')); c=sorted(set(re.findall(r'app\.cena\.(\w+Test)\b',s))); assert c, p+': nenhuma classe de teste listada no script do job local-model'; b=pathlib.Path('source/cena/android/app/src/androidTest/java/app/cena'); n=sum(len(re.findall(r'@Test\b',(b/(k+'.kt')).read_text())) for k in c); s2,m=re.subn(r'OK \(\d+ tests\)','OK ('+str(n)+' tests)',s); assert m>=1, p+': esperado ao menos 1 marcador OK (N tests) no script do job local-model, achei '+str(m); pathlib.Path('/tmp/cena-native-tests.sh').write_text(s2.replace('timeout 420s','timeout 720s')); print('classes de teste listadas:',c); print('total @Test derivado:',n)"
-        - name: Preparar emulador Android
-          run: |
-            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-            sudo udevadm control --reload-rules
-            sudo udevadm trigger --name-match=kvm
-        - name: Liberar memória e disco antes do emulador Android
-          if: env.CENA_NATIVE_BASE == ''
-          run: |
-            pkill -f 'chromium|chrome' || true
-            pkill -f GradleDaemon || true
-            rm -rf /tmp/cena-llama /tmp/cena-browser
-            rm -f /tmp/cena-emu-died /tmp/cena-instrumentation.txt
-            sleep 2
-            df -h
-            free -m
-        - name: Testar Android e instalação sobre versão anterior
-          id: cena-emu-test
-          continue-on-error: true
-          timeout-minutes: 30
-          if: env.CENA_NATIVE_BASE == ''
-          uses: reactivecircus/android-emulator-runner@v2
-          with:
-            api-level: 35
-            arch: x86_64
-            target: google_apis
-            emulator-boot-timeout: 180 
-            emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 3072 -partition-size 8192 -cores 2
-            disable-animations: true
+              GRADLE
+          - name: Compilar testes Android
+            if: env.CENA_NATIVE_BASE == ''
             working-directory: source/cena/android
-            script: |
-              if ! bash /tmp/cena-native-tests.sh; then if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then touch /tmp/cena-emu-died; echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'; fi; exit 1; fi
-              timeout 60s adb shell run-as app.cena.mobile sh -c '"mkdir -p files; echo preserve > files/cena-coexistence"'
-              timeout 180s adb install /tmp/cena-test-next.apk
-              timeout 120s adb shell am start -W -n app.cena.mobile.next/app.cena.MainActivity
-              timeout 60s adb shell run-as app.cena.mobile cat files/cena-coexistence > /tmp/cena-coexistence.txt
-              python3 -c "from pathlib import Path; assert Path('/tmp/cena-coexistence.txt').read_text().strip()=='preserve'"
-              timeout 60s adb shell run-as app.cena.mobile.next id
-              if timeout 60s adb shell run-as app.cena.mobile.next test -e files/cena-coexistence; then exit 1; fi
-              timeout 60s adb shell dumpsys activity activities > /tmp/cena-resumed.txt
-              python3 -c "from pathlib import Path; import re; assert re.search(r'(?:topResumedActivity|mResumedActivity).*app.cena.mobile.next',Path('/tmp/cena-resumed.txt').read_text())"
-        - name: Verificar se o emulador morreu no teste Android
-          id: cena-emu-died-check
-          if: always() && env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure'
-          run: |
-            if [ -f /tmp/cena-emu-died ]; then echo 'died=true' >> "$GITHUB_OUTPUT"; else echo 'died=false' >> "$GITHUB_OUTPUT"; fi
-        - name: Liberar memória e disco antes de repetir o emulador Android
-          if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure' && steps.cena-emu-died-check.outputs.died == 'true'
-          run: |
-            pkill -f 'chromium|chrome' || true
-            pkill -f GradleDaemon || true
-            rm -rf /tmp/cena-llama /tmp/cena-browser
-            rm -f /tmp/cena-emu-died /tmp/cena-instrumentation.txt
-            sleep 2
-            df -h
-            free -m
-        - name: Repetir teste Android uma vez após morte do emulador
-          id: cena-emu-retry
-          continue-on-error: true
-          timeout-minutes: 30
-          if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure' && steps.cena-emu-died-check.outputs.died == 'true'
-          uses: reactivecircus/android-emulator-runner@v2
-          with:
-            api-level: 35
-            arch: x86_64
-            target: google_apis
-            emulator-boot-timeout: 180
-            emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 3072 -partition-size 8192 -cores 2
-            disable-animations: true
+            env:
+              CENA_KEYSTORE_PATH: ${{ runner.temp }}/cena-signing/cena-preview.keystore
+            run: |
+              gradle --no-daemon -PcenaAbi=x86_64 assembleDebug assembleDebugAndroidTest
+              cp app/build/outputs/apk/debug/app-debug.apk /tmp/cena-test-standard.apk
+              gradle --no-daemon -PcenaAbi=x86_64 -PcenaEdition=next assembleDebug
+              cp app/build/outputs/apk/debug/app-debug.apk /tmp/cena-test-next.apk
+              cp /tmp/cena-test-standard.apk app/build/outputs/apk/debug/app-debug.apk
+          - name: Preparar modelo para teste Android
+            if: env.CENA_NATIVE_BASE == ''
+            run: |
+              curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf?download=true' -o /tmp/cena-smoke.gguf
+              echo '9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031  /tmp/cena-smoke.gguf' | sha256sum -c -
+              /tmp/cena-browser/bin/python -c "import yaml,re,pathlib; p='source/.github/workflows/cena-vision-qa.yml'; d=yaml.safe_load(pathlib.Path(p).read_text()); j=d.get('jobs') or {}; assert 'local-model' in j, p+': job local-model ausente; jobs='+str(sorted(j)); s=next(x['with']['script'] for x in j['local-model']['steps'] if str(x.get('uses','')).startswith('reactivecircus/android-emulator-runner@')); c=sorted(set(re.findall(r'app\.cena\.(\w+Test)\b',s))); assert c, p+': nenhuma classe de teste listada no script do job local-model'; b=pathlib.Path('source/cena/android/app/src/androidTest/java/app/cena'); n=sum(len(re.findall(r'@Test\b',(b/(k+'.kt')).read_text())) for k in c); s2,m=re.subn(r'OK \(\d+ tests\)','OK ('+str(n)+' tests)',s); assert m>=1, p+': esperado ao menos 1 marcador OK (N tests) no script do job local-model, achei '+str(m); pathlib.Path('/tmp/cena-native-tests.sh').write_text(s2.replace('timeout 420s','timeout 720s')); print('classes de teste listadas:',c); print('total @Test derivado:',n)"
+          - name: Preparar emulador Android
+            run: |
+              echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+              sudo udevadm control --reload-rules
+              sudo udevadm trigger --name-match=kvm
+          - name: Liberar memória e disco antes do emulador Android
+            if: env.CENA_NATIVE_BASE == ''
+            run: |
+              pkill -f 'chromium|chrome' || true
+              pkill -f GradleDaemon || true
+              rm -rf /tmp/cena-llama /tmp/cena-browser
+              rm -f /tmp/cena-emu-died /tmp/cena-instrumentation.txt
+              sleep 2
+              df -h
+              free -m
+          - name: Testar Android e instalação sobre versão anterior
+            id: cena-emu-test
+            continue-on-error: true
+            timeout-minutes: 30
+            if: env.CENA_NATIVE_BASE == ''
+            uses: reactivecircus/android-emulator-runner@v2
+            with:
+              api-level: 35
+              arch: x86_64
+              target: google_apis
+              emulator-boot-timeout: 180 
+              emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 3072 -partition-size 8192 -cores 2
+              disable-animations: true
+              working-directory: source/cena/android
+              script: |
+                if ! bash /tmp/cena-native-tests.sh; then if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then touch /tmp/cena-emu-died; echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'; fi; exit 1; fi
+                timeout 60s adb shell run-as app.cena.mobile sh -c '"mkdir -p files; echo preserve > files/cena-coexistence"'
+                timeout 180s adb install /tmp/cena-test-next.apk
+                timeout 120s adb shell am start -W -n app.cena.mobile.next/app.cena.MainActivity
+                timeout 60s adb shell run-as app.cena.mobile cat files/cena-coexistence > /tmp/cena-coexistence.txt
+                python3 -c "from pathlib import Path; assert Path('/tmp/cena-coexistence.txt').read_text().strip()=='preserve'"
+                timeout 60s adb shell run-as app.cena.mobile.next id
+                if timeout 60s adb shell run-as app.cena.mobile.next test -e files/cena-coexistence; then exit 1; fi
+                timeout 60s adb shell dumpsys activity activities > /tmp/cena-resumed.txt
+                python3 -c "from pathlib import Path; import re; assert re.search(r'(?:topResumedActivity|mResumedActivity).*app.cena.mobile.next',Path('/tmp/cena-resumed.txt').read_text())"
+          - name: Verificar se o emulador morreu no teste Android
+            id: cena-emu-died-check
+            if: always() && env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure'
+            run: |
+              if [ -f /tmp/cena-emu-died ]; then echo 'died=true' >> "$GITHUB_OUTPUT"; else echo 'died=false' >> "$GITHUB_OUTPUT"; fi
+          - name: Liberar memória e disco antes de repetir o emulador Android
+            if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure' && steps.cena-emu-died-check.outputs.died == 'true'
+            run: |
+              pkill -f 'chromium|chrome' || true
+              pkill -f GradleDaemon || true
+              rm -rf /tmp/cena-llama /tmp/cena-browser
+              rm -f /tmp/cena-emu-died /tmp/cena-instrumentation.txt
+              sleep 2
+              df -h
+              free -m
+          - name: Repetir teste Android uma vez após morte do emulador
+            id: cena-emu-retry
+            continue-on-error: true
+            timeout-minutes: 30
+            if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure' && steps.cena-emu-died-check.outputs.died == 'true'
+            uses: reactivecircus/android-emulator-runner@v2
+            with:
+              api-level: 35
+              arch: x86_64
+              target: google_apis
+              emulator-boot-timeout: 180
+              emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 3072 -partition-size 8192 -cores 2
+              disable-animations: true
+              working-directory: source/cena/android
+              script: |
+                if ! bash /tmp/cena-native-tests.sh; then if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then touch /tmp/cena-emu-died; echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'; fi; exit 1; fi
+                timeout 60s adb shell run-as app.cena.mobile sh -c '"mkdir -p files; echo preserve > files/cena-coexistence"'
+                timeout 180s adb install /tmp/cena-test-next.apk
+                timeout 120s adb shell am start -W -n app.cena.mobile.next/app.cena.MainActivity
+                timeout 60s adb shell run-as app.cena.mobile cat files/cena-coexistence > /tmp/cena-coexistence.txt
+                python3 -c "from pathlib import Path; assert Path('/tmp/cena-coexistence.txt').read_text().strip()=='preserve'"
+                timeout 60s adb shell run-as app.cena.mobile.next id
+                if timeout 60s adb shell run-as app.cena.mobile.next test -e files/cena-coexistence; then exit 1; fi
+                timeout 60s adb shell dumpsys activity activities > /tmp/cena-resumed.txt
+                python3 -c "from pathlib import Path; import re; assert re.search(r'(?:topResumedActivity|mResumedActivity).*app[.]cena[.]mobile[.]next', Path('/tmp/cena-resumed.txt').read_text())"
+          - name: Verificar se o emulador morreu na repetição do teste Android
+            id: cena-emu-retry-died-check
+            if: always() && env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure'
+            run: |
+              if [ -f /tmp/cena-emu-died ]; then echo 'died=true' >> "$GITHUB_OUTPUT"; else echo 'died=false' >> "$GITHUB_OUTPUT"; fi
+          - name: Liberar memória e disco antes da segunda repetição do emulador Android
+            if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure' && steps.cena-emu-retry-died-check.outputs.died == 'true'
+            run: |
+              pkill -f 'chromium|chrome' || true
+              pkill -f GradleDaemon || true
+              rm -rf /tmp/cena-llama /tmp/cena-browser
+              rm -f /tmp/cena-emu-died /tmp/cena-instrumentation.txt
+              sleep 2
+              df -h
+              free -m
+          - name: Repetir teste Android segunda vez após morte do emulador
+            timeout-minutes: 30
+            if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure' && steps.cena-emu-retry-died-check.outputs.died == 'true'
+            uses: reactivecircus/android-emulator-runner@v2
+            with:
+              api-level: 35
+              arch: x86_64
+              target: google_apis
+              emulator-boot-timeout: 180
+              emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 3072 -partition-size 8192 -cores 2
+              disable-animations: true
+              working-directory: source/cena/android
+              script: |
+                if ! bash /tmp/cena-native-tests.sh; then if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then touch /tmp/cena-emu-died; echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'; fi; exit 1; fi
+                timeout 60s adb shell run-as app.cena.mobile sh -c '"mkdir -p files; echo preserve > files/cena-coexistence"'
+                timeout 180s adb install /tmp/cena-test-next.apk
+                timeout 120s adb shell am start -W -n app.cena.mobile.next/app.cena.MainActivity
+                timeout 60s adb shell run-as app.cena.mobile cat files/cena-coexistence > /tmp/cena-coexistence.txt
+                python3 -c "from pathlib import Path; assert Path('/tmp/cena-coexistence.txt').read_text().strip()=='preserve'"
+                timeout 60s adb shell run-as app.cena.mobile.next id
+                if timeout 60s adb shell run-as app.cena.mobile.next test -e files/cena-coexistence; then exit 1; fi
+                timeout 60s adb shell dumpsys activity activities > /tmp/cena-resumed.txt
+                python3 -c "from pathlib import Path; import re; assert re.search(r'(?:topResumedActivity|mResumedActivity).*app[.]cena[.]mobile[.]next', Path('/tmp/cena
+          - name: Reprovar repetição do teste Android sem marcador de morte do emulador
+            if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure' && steps.cena-emu-retry-died-check.outputs.died != 'true'
+            run: |
+              echo 'Repetição do Teste Android falhou com o emulador vivo (sem /tmp/cena-emu-died); falha real, sem segunda repetição.'
+              exit 1
+          - name: Reprovar teste Android sem repetir falha real
+            if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure' && steps.cena-emu-died-check.outputs.died != 'true'
+            run: |
+              echo 'Teste Android falhou com o emulador vivo (sem /tmp/cena-emu-died); falha real, sem repetição.'
+              exit 1
+          - name: Conferir reconhecimento das fotos
+            if: env.CENA_NATIVE_BASE == ''
+            working-directory: source/cena
+            run: node scripts/check-native-cover-identification.mjs
+          - name: Compilar testes Android da leitura de capas
+            if: env.CENA_NATIVE_BASE != ''
             working-directory: source/cena/android
-            script: |
-              if ! bash /tmp/cena-native-tests.sh; then if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then touch /tmp/cena-emu-died; echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'; fi; exit 1; fi
-              timeout 60s adb shell run-as app.cena.mobile sh -c '"mkdir -p files; echo preserve > files/cena-coexistence"'
-              timeout 180s adb install /tmp/cena-test-next.apk
-              timeout 120s adb shell am start -W -n app.cena.mobile.next/app.cena.MainActivity
-              timeout 60s adb shell run-as app.cena.mobile cat files/cena-coexistence > /tmp/cena-coexistence.txt
-              python3 -c "from pathlib import Path; assert Path('/tmp/cena-coexistence.txt').read_text().strip()=='preserve'"
-              timeout 60s adb shell run-as app.cena.mobile.next id
-              if timeout 60s adb shell run-as app.cena.mobile.next test -e files/cena-coexistence; then exit 1; fi
-              timeout 60s adb shell dumpsys activity activities > /tmp/cena-resumed.txt
-              python3 -c "from pathlib import Path; import re; assert re.search(r'(?:topResumedActivity|mResumedActivity).*app[.]cena[.]mobile[.]next', Path('/tmp/cena-resumed.txt').read_text())"
-        - name: Verificar se o emulador morreu na repetição do teste Android
-          id: cena-emu-retry-died-check
-          if: always() && env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure'
-          run: |
-            if [ -f /tmp/cena-emu-died ]; then echo 'died=true' >> "$GITHUB_OUTPUT"; else echo 'died=false' >> "$GITHUB_OUTPUT"; fi
-        - name: Liberar memória e disco antes da segunda repetição do emulador Android
-          if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure' && steps.cena-emu-retry-died-check.outputs.died == 'true'
-          run: |
-            pkill -f 'chromium|chrome' || true
-            pkill -f GradleDaemon || true
-            rm -rf /tmp/cena-llama /tmp/cena-browser
-            rm -f /tmp/cena-emu-died /tmp/cena-instrumentation.txt
-            sleep 2
-            df -h
-            free -m
-        - name: Repetir teste Android segunda vez após morte do emulador
-          timeout-minutes: 30
-          if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure' && steps.cena-emu-retry-died-check.outputs.died == 'true'
-          uses: reactivecircus/android-emulator-runner@v2
-          with:
-            api-level: 35
-            arch: x86_64
-            target: google_apis
-            emulator-boot-timeout: 180
-            emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 3072 -partition-size 8192 -cores 2
-            disable-animations: true
+            env:
+              CENA_KEYSTORE_PATH: ${{ runner.temp }}/cena-signing/cena-preview.keystore
+            run: gradle --no-daemon -PcenaAbi=x86_64 assembleDebug assembleDebugAndroidTest
+          - name: Liberar memória e disco antes do emulador de OCR
+            if: env.CENA_NATIVE_BASE != ''
+            run: |
+              pkill -f 'chromium|chrome' || true
+              pkill -f GradleDaemon || true
+              rm -rf /tmp/cena-llama /tmp/cena-browser
+              rm -f /tmp/cena-emu-died /tmp/cena-instrumentation.txt
+              sleep 2
+              df -h
+              free -m
+          - name: Conferir OCR, títulos, elenco, prêmios e ponte JavaScript no Android
+            if: env.CENA_NATIVE_BASE != ''
+            uses: reactivecircus/android-emulator-runner@v2
+            with:
+              api-level: 35
+              arch: x86_64
+              target: google_apis
+              emulator-boot-timeout: 180
+              emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 3072 -partition-size 8192 -cores 2
+              disable-animations: true
+              working-directory: source/cena/android
+              script: |
+                sed -E -e 's/^adb shell am instrument/timeout 720s adb shell am instrument/' -e 's/^adb /timeout 180s adb /' ../scripts/check-regional-titles-android.sh > /tmp/check-regional-titles-android.sh
+                bash /tmp/check-regional-titles-android.sh
+          - name: Compilar APK para celular
             working-directory: source/cena/android
-            script: |
-              if ! bash /tmp/cena-native-tests.sh; then if [ -f /tmp/cena-instrumentation.txt ] && ! grep -F 'OK (' /tmp/cena-instrumentation.txt >/dev/null && ! timeout 30s adb shell true 2>/dev/null; then touch /tmp/cena-emu-died; echo 'Emulador morreu durante a instrumentação; marcador /tmp/cena-emu-died criado.'; fi; exit 1; fi
-              timeout 60s adb shell run-as app.cena.mobile sh -c '"mkdir -p files; echo preserve > files/cena-coexistence"'
-              timeout 180s adb install /tmp/cena-test-next.apk
-              timeout 120s adb shell am start -W -n app.cena.mobile.next/app.cena.MainActivity
-              timeout 60s adb shell run-as app.cena.mobile cat files/cena-coexistence > /tmp/cena-coexistence.txt
-              python3 -c "from pathlib import Path; assert Path('/tmp/cena-coexistence.txt').read_text().strip()=='preserve'"
-              timeout 60s adb shell run-as app.cena.mobile.next id
-              if timeout 60s adb shell run-as app.cena.mobile.next test -e files/cena-coexistence; then exit 1; fi
-              timeout 60s adb shell dumpsys activity activities > /tmp/cena-resumed.txt
-              python3 -c "from pathlib import Path; import re; assert re.search(r'(?:topResumedActivity|mResumedActivity).*app[.]cena[.]mobile[.]next', Path('/tmp/cena
-        - name: Reprovar repetição do teste Android sem marcador de morte do emulador
-          if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-retry.outcome == 'failure' && steps.cena-emu-retry-died-check.outputs.died != 'true'
-          run: |
-            echo 'Repetição do Teste Android falhou com o emulador vivo (sem /tmp/cena-emu-died); falha real, sem segunda repetição.'
-            exit 1
-        - name: Reprovar teste Android sem repetir falha real
-          if: env.CENA_NATIVE_BASE == '' && steps.cena-emu-test.outcome == 'failure' && steps.cena-emu-died-check.outputs.died != 'true'
-          run: |
-            echo 'Teste Android falhou com o emulador vivo (sem /tmp/cena-emu-died); falha real, sem repetição.'
-            exit 1
-        - name: Conferir reconhecimento das fotos
-          if: env.CENA_NATIVE_BASE == ''
-          working-directory: source/cena
-          run: node scripts/check-native-cover-identification.mjs
-        - name: Compilar testes Android da leitura de capas
-          if: env.CENA_NATIVE_BASE != ''
-          working-directory: source/cena/android
-          env:
-            CENA_KEYSTORE_PATH: ${{ runner.temp }}/cena-signing/cena-preview.keystore
-          run: gradle --no-daemon -PcenaAbi=x86_64 assembleDebug assembleDebugAndroidTest
-        - name: Liberar memória e disco antes do emulador de OCR
-          if: env.CENA_NATIVE_BASE != ''
-          run: |
-            pkill -f 'chromium|chrome' || true
-            pkill -f GradleDaemon || true
-            rm -rf /tmp/cena-llama /tmp/cena-browser
-            rm -f /tmp/cena-emu-died /tmp/cena-instrumentation.txt
-            sleep 2
-            df -h
-            free -m
-        - name: Conferir OCR, títulos, elenco, prêmios e ponte JavaScript no Android
-          if: env.CENA_NATIVE_BASE != ''
-          uses: reactivecircus/android-emulator-runner@v2
-          with:
-            api-level: 35
-            arch: x86_64
-            target: google_apis
-            emulator-boot-timeout: 180
-            emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -memory 3072 -partition-size 8192 -cores 2
-            disable-animations: true
-            working-directory: source/cena/android
-            script: |
-              sed -E -e 's/^adb shell am instrument/timeout 720s adb shell am instrument/' -e 's/^adb /timeout 180s adb /' ../scripts/check-regional-titles-android.sh > /tmp/check-regional-titles-android.sh
-              bash /tmp/check-regional-titles-android.sh
-        - name: Compilar APK para celular
-          working-directory: source/cena/android
-          env:
-            CENA_KEYSTORE_PATH: ${{ runner.temp }}/cena-signing/cena-preview.keystore
-          run: |
-            rm -f app/src/main/assets/models/clip-vision.onnx
-            gradle --no-daemon -PcenaAbi=arm64-v8a -PcenaEdition=next assembleRelease
-            cp app/build/outputs/apk/release/app-release.apk /tmp/CENA-0.28.43-novo.apk
-        - name: Verificar conteúdo e assinatura
-          working-directory: source/cena
-          run: |
-            if [ -n "$CENA_NATIVE_BASE" ]; then
-              python3 -c "from zipfile import ZipFile; a=ZipFile('/tmp/cena-native-base.apk'); b=ZipFile('/tmp/CENA-0.28.43-novo.apk'); names=[n for n in a.namelist() if n.startswith('lib/') and n.endswith('.so')]; assert names and all(a.read(n)==b.read(n) for n in names), 'Native binaries changed'"
-            fi
-            python3 scripts/check-packaged-apk.py /tmp/CENA-0.28.43-novo.apk app.cena.mobile.next && "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging /tmp/CENA-0.28.43-novo.apk > /tmp/cena-badging.txt && ! grep -q '^application-debuggable' /tmp/cena-badging.txt
-            curl -fL --retry 3 'https://github.com/helbermoura2/cena-downloads/releases/download/v0.23.0/CENA-0.23.0.apk' -o /tmp/CENA-0.23.0.apk
-            echo 'd24980ca199131851a97dabe153c58f76f7c423cba6c86c0b542202c2da6ba65  /tmp/CENA-0.23.0.apk' | sha256sum -c -
-            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/CENA-0.23.0.apk > /tmp/cena-old-cert.txt
-            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/CENA-0.28.43-novo.apk > /tmp/cena-next-cert.txt
-            python3 -c "from pathlib import Path; import re; get=lambda p:re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)',Path(p).read_text()).group(1); assert get('/tmp/cena-old-cert.txt')==get('/tmp/cena-next-cert.txt'), 'Assinatura permanente divergente'"
-        - name: Confirmar compatibilidade com o APK público 0.28.36
-          run: |
-            curl -fL --retry 3 'https://github.com/helbermoura2/cena-downloads/releases/download/v0.28.36/CENA-0.28.36-novo.apk' -o /tmp/CENA-0.28.36-publico.apk
-            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/CENA-0.28.36-publico.apk > /tmp/cena-public-cert.txt
-            diff <(grep 'certificate SHA-256 digest:' /tmp/cena-public-cert.txt) <(grep 'certificate SHA-256 digest:' /tmp/cena-next-cert.txt)
-        - name: Conferir preservação dos Stories e motivo da instalação paralela
-          working-directory: source/cena
-          run: |
-            curl -fL --retry 3 'https://raw.githubusercontent.com/helbermoura2/cena-downloads/ed6d050287d63a82fc037a0c72e005d3225cbcf9/CENA-0.27.9-arm64.apk' -o /tmp/CENA-0.27.9.apk
-            echo '99331b40a8c02da2e2eb94ba4f166e7a316216c1a946532a0d1712c500b27c8b  /tmp/CENA-0.27.9.apk' | sha256sum -c -
-            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/CENA-0.27.9.apk > /tmp/cena-0279-cert.txt
-            python3 -c "from pathlib import Path; import re; get=lambda p:re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)',Path(p).read_text()).group(1); assert get('/tmp/cena-0279-cert.txt')!=get('/tmp/cena-next-cert.txt'), 'Reavaliar necessidade da migração'"
-            python3 -c "import zipfile; from pathlib import Path; old=zipfile.ZipFile('/tmp/CENA-0.27.9.apk'); new=zipfile.ZipFile('/tmp/CENA-0.28.43-novo.apk'); assert new.read('assets/story-layout.js')==Path('web/story-layout.js').read_bytes(), 'Layout diferente do código validado'"
-        - name: Publicar atualização no canal público
-          env:
-            GH_TOKEN: ${{ github.token }}
-          run: |
-            gh release create v0.28.43 /tmp/CENA-0.28.43-novo.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'CENA IA 0.28.43' --notes-file source/cena/docs/CENA-0.28.43.md --latest
+            env:
+              CENA_KEYSTORE_PATH: ${{ runner.temp }}/cena-signing/cena-preview.keystore
+            run: |
+              rm -f app/src/main/assets/models/clip-vision.onnx
+              gradle --no-daemon -PcenaAbi=arm64-v8a -PcenaEdition=next assembleRelease
+              cp app/build/outputs/apk/release/app-release.apk /tmp/CENA-0.28.43-novo.apk
+          - name: Verificar conteúdo e assinatura
+            working-directory: source/cena
+            run: |
+              if [ -n "$CENA_NATIVE_BASE" ]; then
+                python3 -c "from zipfile import ZipFile; a=ZipFile('/tmp/cena-native-base.apk'); b=ZipFile('/tmp/CENA-0.28.43-novo.apk'); names=[n for n in a.namelist() if n.startswith('lib/') and n.endswith('.so')]; assert names and all(a.read(n)==b.read(n) for n in names), 'Native binaries changed'"
+              fi
+              python3 scripts/check-packaged-apk.py /tmp/CENA-0.28.43-novo.apk app.cena.mobile.next && "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging /tmp/CENA-0.28.43-novo.apk > /tmp/cena-badging.txt && ! grep -q '^application-debuggable' /tmp/cena-badging.txt
+              curl -fL --retry 3 'https://github.com/helbermoura2/cena-downloads/releases/download/v0.23.0/CENA-0.23.0.apk' -o /tmp/CENA-0.23.0.apk
+              echo 'd24980ca199131851a97dabe153c58f76f7c423cba6c86c0b542202c2da6ba65  /tmp/CENA-0.23.0.apk' | sha256sum -c -
+              "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/CENA-0.23.0.apk > /tmp/cena-old-cert.txt
+              "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/CENA-0.28.43-novo.apk > /tmp/cena-next-cert.txt
+              python3 -c "from pathlib import Path; import re; get=lambda p:re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)',Path(p).read_text()).group(1); assert get('/tmp/cena-old-cert.txt')==get('/tmp/cena-next-cert.txt'), 'Assinatura permanente divergente'"
+          - name: Confirmar compatibilidade com o APK público 0.28.36
+            run: |
+              curl -fL --retry 3 'https://github.com/helbermoura2/cena-downloads/releases/download/v0.28.36/CENA-0.28.36-novo.apk' -o /tmp/CENA-0.28.36-publico.apk
+              "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/CENA-0.28.36-publico.apk > /tmp/cena-public-cert.txt
+              diff <(grep 'certificate SHA-256 digest:' /tmp/cena-public-cert.txt) <(grep 'certificate SHA-256 digest:' /tmp/cena-next-cert.txt)
+          - name: Conferir preservação dos Stories e motivo da instalação paralela
+            working-directory: source/cena
+            run: |
+              curl -fL --retry 3 'https://raw.githubusercontent.com/helbermoura2/cena-downloads/ed6d050287d63a82fc037a0c72e005d3225cbcf9/CENA-0.27.9-arm64.apk' -o /tmp/CENA-0.27.9.apk
+              echo '99331b40a8c02da2e2eb94ba4f166e7a316216c1a946532a0d1712c500b27c8b  /tmp/CENA-0.27.9.apk' | sha256sum -c -
+              "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/CENA-0.27.9.apk > /tmp/cena-0279-cert.txt
+              python3 -c "from pathlib import Path; import re; get=lambda p:re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)',Path(p).read_text()).group(1); assert get('/tmp/cena-0279-cert.txt')!=get('/tmp/cena-next-cert.txt'), 'Reavaliar necessidade da migração'"
+              python3 -c "import zipfile; from pathlib import Path; old=zipfile.ZipFile('/tmp/CENA-0.27.9.apk'); new=zipfile.ZipFile('/tmp/CENA-0.28.43-novo.apk'); assert new.read('assets/story-layout.js')==Path('web/story-layout.js').read_bytes(), 'Layout diferente do código validado'"
+          - name: Publicar atualização no canal público
+            env:
+              GH_TOKEN: ${{ github.token }}
+            run: |
+              gh release create v0.28.43 /tmp/CENA-0.28.43-novo.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'CENA IA 0.28.43' --notes-file source/cena/docs/CENA-0.28.43.md --latest
