@@ -6,7 +6,7 @@
 
 Este repositório é só a distribuição do **CENA IA** para Android. Aqui ficam as releases publicadas, o fluxo de build e publicação e o Worker da Cloudflare usado pelo app. O código-fonte do aplicativo não está aqui.
 
-O código-fonte do CENA IA vive no repositório privado **helbermoura2/teclado-br**, numa revisão fixada (pinada) para cada release. Na versão atual, 0.28.46, a revisão é `d2e7ce4b7f815c0643747c43bd0e2afca7a348d3`. O código de desenvolvimento e a chave de assinatura permanecem privados.
+O código-fonte do CENA IA vive no repositório privado **helbermoura2/teclado-br**, numa revisão fixada (pinada) para cada release. Na versão atual, 0.28.46, a revisão é `95578f62eb2cef6316be3821b613319db6a6b5fd`. O código de desenvolvimento e a chave de assinatura permanecem privados.
 
 ## Instalação e atualização
 
