@@ -13,7 +13,7 @@ jobs:
     env:
       CENA_NATIVE_BASE: ''
       CENA_MAVEN_CENTRAL_URL: https://maven-central.storage-download.googleapis.com/maven2
-      steps:
+    steps:
           - name: Verificar acesso privado
             env:
               PRIVATE_ACCESS: ${{ secrets.CENA_PRIVATE_ACCESS }}
