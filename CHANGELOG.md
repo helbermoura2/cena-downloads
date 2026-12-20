@@ -2,6 +2,10 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.46
+
+- Fonte: revisão `ec9297e83ec392c550a7ea12c86af43b56f78bf0` de `helbermoura2/teclado-br`.
+
 ## 0.28.45
 
 - Fonte: revisão `dae0086e20ddde4c028ee2bd198c6411c9c58460` de `helbermoura2/teclado-br`.
