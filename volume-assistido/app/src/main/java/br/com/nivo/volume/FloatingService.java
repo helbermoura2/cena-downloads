@@ -48,18 +48,31 @@ public class FloatingService extends Service {
     private android.graphics.drawable.GradientDrawable rgbDockBackground;
     private TextView rgbPlus;
     private TextView rgbMinus;
+    private TextView rgbMid;
+    private GradientDrawable rgbPlusBg;
+    private GradientDrawable rgbMinusBg;
+    private int rgbStyle=-1;
     private final Runnable rgbTicker = new Runnable(){
         @Override public void run(){
-            if(frame==null || Prefs.integer(FloatingService.this,"style",1)!=4
+            if(frame==null || !ThemeStyles.isAnimated(Prefs.integer(FloatingService.this,"style",1))
                 || !Prefs.flag(FloatingService.this,"rgb_animate",true))return;
             PowerManager power=(PowerManager)getSystemService(POWER_SERVICE);
             if(power==null || power.isInteractive()){
                 int seconds=Math.max(3,Prefs.integer(FloatingService.this,"rgb_speed",8));
                 float hue=((android.os.SystemClock.uptimeMillis()%(seconds*1000L))*360f)/(seconds*1000f);
                 int color=Color.HSVToColor(new float[]{hue,.90f,1f});
+                int color2=Color.HSVToColor(new float[]{(hue+90f)%360f,.90f,1f});
+                int color3=Color.HSVToColor(new float[]{(hue+180f)%360f,.90f,1f});
                 if(rgbDockBackground!=null)rgbDockBackground.setStroke(dp(2),color);
-                if(rgbPlus!=null)rgbPlus.setBackgroundTintList(ColorStateList.valueOf(color));
-                if(rgbMinus!=null)rgbMinus.setTextColor(color);
+                if(rgbStyle==4){
+                    if(rgbPlus!=null)rgbPlus.setBackgroundTintList(ColorStateList.valueOf(color));
+                    if(rgbMinus!=null)rgbMinus.setTextColor(color);
+                }else{
+                    if(rgbPlusBg!=null)rgbPlusBg.setStroke(dp(rgbStyle==16?3:2),color);
+                    if(rgbMinusBg!=null)rgbMinusBg.setStroke(dp(rgbStyle==16?3:2),color2);
+                    if(rgbMinus!=null)rgbMinus.setTextColor(color2);
+                    if(rgbMid!=null)rgbMid.setTextColor(color3);
+                }
             }
             handler.postDelayed(this,(power!=null&&!power.isInteractive())?1200:100);
         }
@@ -95,7 +108,7 @@ public class FloatingService extends Service {
     }
     private void restartRGB(){
         handler.removeCallbacks(rgbTicker);
-        if(frame!=null&&Prefs.integer(this,"style",1)==4&&Prefs.flag(this,"rgb_animate",true)){
+        if(frame!=null&&ThemeStyles.isAnimated(Prefs.integer(this,"style",1))&&Prefs.flag(this,"rgb_animate",true)){
             handler.post(rgbTicker);
         }
     }
@@ -209,7 +222,8 @@ public class FloatingService extends Service {
         if(frame==null)return;
         handler.removeCallbacks(autoCollapse);
         handler.removeCallbacks(rgbTicker);
-        rgbDockBackground=null;rgbPlus=null;rgbMinus=null;
+        rgbDockBackground=null;rgbPlus=null;rgbMinus=null;rgbMid=null;
+        rgbPlusBg=null;rgbMinusBg=null;rgbStyle=-1;
         params.alpha=Prefs.integer(this,"opacity",92)/100f;
         frame.removeAllViews();
         if(expanded) showExpanded();
@@ -224,6 +238,25 @@ public class FloatingService extends Service {
         }
         scheduleCollapse();
         restartRGB();
+    }
+    private void pressFeedback(View v){
+        v.setOnTouchListener((view,event)->{
+            int action=event.getActionMasked();
+            if(action==MotionEvent.ACTION_DOWN){
+                view.animate().scaleX(.97f).scaleY(.97f).setDuration(120).start();
+            }else if(action==MotionEvent.ACTION_UP||action==MotionEvent.ACTION_CANCEL){
+                view.animate().scaleX(1f).scaleY(1f).setDuration(160).start();
+            }
+            return false;
+        });
+    }
+    private void bindRgb(int style,TextView plus,TextView minus,TextView mid){
+        if(!ThemeStyles.isAnimated(style))return;
+        rgbStyle=style;rgbPlus=plus;rgbMinus=minus;rgbMid=mid;
+        if(plus.getBackground() instanceof GradientDrawable)
+            rgbPlusBg=(GradientDrawable)plus.getBackground();
+        if(minus.getBackground() instanceof GradientDrawable)
+            rgbMinusBg=(GradientDrawable)minus.getBackground();
     }
     private void showCollapsed(){
         // Dois botões livres, sem barra nem borda: só + , percentual solto e −.
@@ -258,9 +291,8 @@ public class FloatingService extends Service {
         ThemeStyles.outlineButton(this,style,a(),scale(),plus,minus);
         plus.setElevation(dp(7));minus.setElevation(dp(7));
         frame.addView(dock);
-        if(style==4){
-            rgbPlus=plus;rgbMinus=minus;
-        }
+        bindRgb(style,plus,minus,percentage);
+        pressFeedback(plus);pressFeedback(minus);
         updateQuickPercentage(percentage);
         plus.setOnClickListener(v->{
             v.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
@@ -342,14 +374,16 @@ public class FloatingService extends Service {
         int background=style==0?0xFF101723:style==1?0xFF1B2A3D:style==3?0xFF211934:
             style==5?0xFF334D65:style==6?0xFF283340:style==7?0xFF141A1B:
             style==8?0xFF261637:style==9?0xFF263547:style==10?0xFF0A1711:
-            style==11?0xFF49334D:0xFF090F1B;
+            style==11?0xFF49334D:style==15?0xFF24142E:style==16?0xFF0B1622:
+            style==17?0xFF241A08:style==18?0xFF0D1D3D:style==19?0xFF08251B:
+            style==20?0xFF2B0E1B:style==21?0xFF0A0C10:style==22?0xFF1B1033:0xFF090F1B;
         int highlight=ThemeStyles.highlight(style,a());
         GradientDrawable panelBg=Ui.gradient(
             new int[]{background,0xFF070D16},s(27),
             style>=2?highlight:0xFF3D5367);
         panelBg.setStroke(dp(1),style>=2?highlight:0xFF3D5367);
         box.setBackground(panelBg);
-        if(style==4)rgbDockBackground=panelBg;
+        if(ThemeStyles.isAnimated(style))rgbDockBackground=panelBg;
         frame.addView(box,new FrameLayout.LayoutParams(panelW,-2));
         LinearLayout heading=Ui.row(this);
         TextView label=Ui.text(this,"◖   N I V O",16,a(),true);
@@ -416,10 +450,15 @@ public class FloatingService extends Service {
         buttons.addView(volumeIcon,new LinearLayout.LayoutParams(s(55),s(50)));
         TextView plus=pill("+",a(),0xFF06111D,77,50);
         buttons.addView(plus,new LinearLayout.LayoutParams(0,s(50),1));
+        LinearLayout dummyDock=Ui.column(this);
+        TextView dummyMid=Ui.text(this,"",10,highlight,true);
+        ThemeStyles.applyDock(this,style,a(),scale(),dummyDock,plus,minus,dummyMid);
+        ThemeStyles.outlineButton(this,style,a(),scale(),plus,minus);
         minus.setOnClickListener(v->step(stream,-1,seek,percentage));
         plus.setOnClickListener(v->step(stream,1,seek,percentage));
+        pressFeedback(plus);pressFeedback(minus);
         box.addView(buttons);
-        if(style==4){rgbPlus=plus;rgbMinus=minus;}
+        bindRgb(style,plus,minus,null);
         box.addView(Ui.gap(this,15));
         TextView foot=Ui.text(this,"ARRASTE PARA A LATERAL • + E − DE 1 EM 1",9,Prefs.MUTED,true);
         foot.setGravity(Gravity.CENTER);foot.setLetterSpacing(.1f);

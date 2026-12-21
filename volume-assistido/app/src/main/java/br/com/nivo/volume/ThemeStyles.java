@@ -15,10 +15,13 @@ final class ThemeStyles {
     static final String[] NAMES = {
         "Minimal", "Glass", "Neon", "Aurora", "RGB ∞",
         "Liquid Glass", "Titanium", "Carbon", "Synthwave",
-        "Pearl", "Pixel", "Candy", "Néon gelo", "Néon violeta", "Néon lima"
+        "Pearl", "Pixel", "Candy", "Néon gelo", "Néon violeta", "Néon lima",
+        "Prisma RGB", "Halo RGB", "Ouro VIP", "Safira",
+        "Esmeralda", "Rubi", "Obsidiana", "Galáxia"
     };
     static final String[] SYMBOLS = {
-        "●","◌","✦","◈","∞","◉","⬡","▨","☾","◍","▣","♥","◇","✧","△"
+        "●","◌","✦","◈","∞","◉","⬡","▨","☾","◍","▣","♥","◇","✧","△",
+        "⬢","◎","♛","◆","⬣","♦","⬟","✺"
     };
     private ThemeStyles(){}
 
@@ -35,6 +38,14 @@ final class ThemeStyles {
             case 12: return 0xFF66E9FF;
             case 13: return 0xFFD6A0FF;
             case 14: return 0xFFB7F952;
+            case 15: return 0xFFFF5C8A;
+            case 16: return 0xFF6EE7FF;
+            case 17: return 0xFFF3C969;
+            case 18: return 0xFF6EA8FF;
+            case 19: return 0xFF4DE3A7;
+            case 20: return 0xFFFF6B81;
+            case 21: return 0xFFD7DEE8;
+            case 22: return 0xFFC99CFF;
             default: return accent;
         }
     }
@@ -50,7 +61,45 @@ final class ThemeStyles {
             case 12:return 0xFF0B2530;
             case 13:return 0xFF24143C;
             case 14:return 0xFF1B2813;
+            case 15:return 0xFF24142E;
+            case 16:return 0xFF0B1622;
+            case 17:return 0xFF241A08;
+            case 18:return 0xFF0D1D3D;
+            case 19:return 0xFF08251B;
+            case 20:return 0xFF2B0E1B;
+            case 21:return 0xFF0A0C10;
+            case 22:return 0xFF1B1033;
             default:return 0xFF152334;
+        }
+    }
+    /** Cores do botão para prévias desenhadas (Demo), espelhando applyDock. */
+    static int[] previewColors(int style,int accent,boolean plus){
+        switch(style){
+            case 15:return plus?new int[]{0xFFFF5C8A,0xFFFFB84D,0xFF4DE3A7,0xFF4CA0FF,0xFFB06CFF}
+                               :new int[]{0xFF24142E,0xFF10182B};
+            case 16:return plus?new int[]{0xFF16283D,0xFF070D16}:new int[]{0xFF101B2A,0xFF05090F};
+            case 17:return plus?new int[]{0xFFFFE9A8,0xFFF3C969,0xFFB9822E}
+                               :new int[]{0xFF241A08,0xFF0D0A05};
+            case 18:return plus?new int[]{0xFFB9D6FF,0xFF4C8DFF,0xFF173F9E}
+                               :new int[]{0xFF10244D,0xFF07122B};
+            case 19:return plus?new int[]{0xFFB8FFE0,0xFF2ED39B,0xFF0B7A55}
+                               :new int[]{0xFF0A2E21,0xFF041A12};
+            case 20:return plus?new int[]{0xFFFFD3DA,0xFFFF5C74,0xFFB3123F}
+                               :new int[]{0xFF38101F,0xFF1C0510};
+            case 21:return plus?new int[]{0xFF3A424E,0xFF0A0C10}:new int[]{0xFF171B21,0xFF05070A};
+            case 22:return plus?new int[]{0xFFC99CFF,0xFF6EE7FF,0xFFFF7AC6}
+                               :new int[]{0xFF1B1033,0xFF081426};
+            default:return plus?new int[]{highlight(style,accent),highlight(style,accent)}
+                               :new int[]{tileBg(style),tileBg(style)};
+        }
+    }
+    static int previewInk(int style,boolean plus){
+        if(!plus)return highlight(style,0xFF65DDFD);
+        switch(style){
+            case 16:return 0xFFDFF8FF;
+            case 21:return 0xFFF2F5F9;
+            case 12:case 13:case 14:return highlight(style,0xFF65DDFD);
+            default:return 0xFF10131F;
         }
     }
     private static int d(Context c,float dp){return Ui.dp(c,dp);}
@@ -62,8 +111,12 @@ final class ThemeStyles {
     private static GradientDrawable solid(Context c,int color,float corner,int strokeColor,int strokeDp){
         return Ui.rounded(color,d(c,corner),strokeColor,d(c,strokeDp));
     }
+    /** Estilos com luz RGB animada (respeita o interruptor e a velocidade do RGB). */
+    static boolean isAnimated(int style){
+        return style==4 || style==15 || style==16 || style==22;
+    }
     static void outlineButton(Context c,int style,int accent,float scale,TextView plus,TextView minus){
-        if(style!=2&&style!=4&&style!=8&&style<12)return;
+        if(style!=2&&style!=4&&style!=8&&(style<12||style>14))return;
         int light=highlight(style,accent);
         for(TextView button:new TextView[]{plus,minus}){
             button.setBackground(grad(c,new int[]{tileBg(style),0xFF080F19},18*scale,light,2));
@@ -168,6 +221,62 @@ final class ThemeStyles {
                 dock.setBackground(grad(c,new int[]{tileBg(style),0xFF090F1A},23*scale,light,1));
                 outlineButton(c,style,accent,scale,plus,minus);
                 mid.setTextColor(light);
+                break;
+            case 15: // Prisma RGB: facetas em arco-íris, contorno animado pelo serviço
+                dock.setBackground(solid(c,0xFF150E22,rounded,0xFFFF5C8A,2));
+                dock.setElevation(d(c,12*scale));
+                plus.setBackground(grad(c,new int[]{0xFFFF5C8A,0xFFFFB84D,0xFF4DE3A7,0xFF4CA0FF,0xFFB06CFF},rounded,0xFFFFFFFF,1));
+                minus.setBackground(grad(c,new int[]{0xFF24142E,0xFF10182B},rounded,0xFF6EE7FF,2));
+                plus.setTextColor(0xFF1B0B24);minus.setTextColor(0xFFBFF3FF);mid.setTextColor(0xFFFFD3E2);
+                break;
+            case 16: // Halo RGB: núcleo escuro com anel de luz animado
+                dock.setBackground(solid(c,0xFF070D16,rounded,0xFF6EE7FF,2));
+                dock.setElevation(d(c,12*scale));
+                plus.setBackground(grad(c,new int[]{0xFF16283D,0xFF070D16},rounded,0xFF6EE7FF,3));
+                minus.setBackground(grad(c,new int[]{0xFF101B2A,0xFF05090F},rounded,0xFFB06CFF,3));
+                plus.setTextColor(0xFFDFF8FF);minus.setTextColor(0xFFE9DCFF);mid.setTextColor(0xFF9FEBFF);
+                break;
+            case 17: // Ouro VIP: preto profundo e metal dourado escovado
+                dock.setBackground(grad(c,new int[]{0xFF2A1E08,0xFF0D0A05},17*scale,0xFFF3C969,1));
+                dock.setElevation(d(c,10*scale));
+                plus.setBackground(grad(c,new int[]{0xFFFFE9A8,0xFFF3C969,0xFFB9822E},15*scale,0xFFFFF3C4,1));
+                minus.setBackground(grad(c,new int[]{0xFF241A08,0xFF0D0A05},15*scale,0xFFC79A45,1));
+                plus.setTextColor(0xFF2A1B03);minus.setTextColor(0xFFF3C969);mid.setTextColor(0xFFF3C969);
+                break;
+            case 18: // Safira: gema azul profunda com brilho frio
+                dock.setBackground(grad(c,new int[]{0xFF12295C,0xFF07122B},rounded,0xFF6EA8FF,1));
+                dock.setElevation(d(c,10*scale));
+                plus.setBackground(grad(c,new int[]{0xFFB9D6FF,0xFF4C8DFF,0xFF173F9E},rounded,0xFFDCEBFF,1));
+                minus.setBackground(grad(c,new int[]{0xFF10244D,0xFF07122B},rounded,0xFF3E6FD6,1));
+                plus.setTextColor(0xFF061633);minus.setTextColor(0xFFB9D6FF);mid.setTextColor(0xFF9CC2FF);
+                break;
+            case 19: // Esmeralda: verde-joia com luz interna
+                dock.setBackground(grad(c,new int[]{0xFF0B3D2C,0xFF041A12},rounded,0xFF4DE3A7,1));
+                dock.setElevation(d(c,10*scale));
+                plus.setBackground(grad(c,new int[]{0xFFB8FFE0,0xFF2ED39B,0xFF0B7A55},rounded,0xFFDFFFF0,1));
+                minus.setBackground(grad(c,new int[]{0xFF0A2E21,0xFF041A12},rounded,0xFF1F9E73,1));
+                plus.setTextColor(0xFF032116);minus.setTextColor(0xFFB8FFE0);mid.setTextColor(0xFF7DEFC2);
+                break;
+            case 20: // Rubi: vermelho-joia com centro incandescente
+                dock.setBackground(grad(c,new int[]{0xFF4A1024,0xFF1C0510},rounded,0xFFFF6B81,1));
+                dock.setElevation(d(c,10*scale));
+                plus.setBackground(grad(c,new int[]{0xFFFFD3DA,0xFFFF5C74,0xFFB3123F},rounded,0xFFFFE3E8,1));
+                minus.setBackground(grad(c,new int[]{0xFF38101F,0xFF1C0510},rounded,0xFFC23A57,1));
+                plus.setTextColor(0xFF33060F);minus.setTextColor(0xFFFFC2CC);mid.setTextColor(0xFFFF93A5);
+                break;
+            case 21: // Obsidiana: vidro vulcânico preto, fio prateado
+                dock.setBackground(grad(c,new int[]{0xFF232830,0xFF05070A},15*scale,0xFF9AA7B8,1));
+                dock.setElevation(d(c,10*scale));
+                plus.setBackground(grad(c,new int[]{0xFF3A424E,0xFF0A0C10},13*scale,0xFFD7DEE8,1));
+                minus.setBackground(grad(c,new int[]{0xFF171B21,0xFF05070A},13*scale,0xFF5B6775,1));
+                plus.setTextColor(0xFFF2F5F9);minus.setTextColor(0xFFD7DEE8);mid.setTextColor(0xFFD7DEE8);
+                break;
+            case 22: // Galáxia: violeta, ciano e rosa cósmicos, contorno animado
+                dock.setBackground(grad(c,new int[]{0xFF2B1650,0xFF0B1E3D,0xFF12082B},rounded,0xFFC99CFF,2));
+                dock.setElevation(d(c,12*scale));
+                plus.setBackground(grad(c,new int[]{0xFFC99CFF,0xFF6EE7FF,0xFFFF7AC6},rounded,0xFFFFFFFF,1));
+                minus.setBackground(grad(c,new int[]{0xFF1B1033,0xFF081426},rounded,0xFF8F7BFF,2));
+                plus.setTextColor(0xFF160A33);minus.setTextColor(0xFFDCCBFF);mid.setTextColor(0xFFDCCBFF);
                 break;
             default: applyDock(c,1,accent,scale,dock,plus,minus,mid);
         }

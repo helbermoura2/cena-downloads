@@ -3,7 +3,17 @@
 Aplicativo Android **nativo**, independente, para controlar volume de mídia, toque, notificações e alarmes com um painel flutuante arrastável. Projeto inicial v0.1.0 — código-fonte, **não é um APK compilado**.
 
 
-## 0.7.0 — botões livres na lateral (em revisão, não publicada)
+## 0.7.2 — oito estilos novos (23 no total)
+
+- Novos: **Prisma RGB**, **Halo RGB**, **Ouro VIP**, **Safira**, **Esmeralda**, **Rubi**, **Obsidiana** e **Galáxia**.
+- Luz RGB animada também em Prisma RGB, Halo RGB e Galáxia (além do RGB ∞), respeitando o interruptor e a velocidade já existentes; com a tela apagada, a animação pausa.
+- A grade "Escolha seu estilo" mostra a prévia real e **vertical** de cada estilo, igual ao dock lateral: botão **+**, porcentagem solta e botão **−** empilhados. Os botões encolhem 3% ao tocar (feedback de toque).
+- O painel expandido usa o acabamento do estilo escolhido nos botões + e −.
+- `AndroidManifest.xml` declara `<uses-sdk>` (min 26, target 35) e a versão, para o build manual com aapt2 nunca gerar APK incompatível; ao subir a versão, atualizar `app/build.gradle` e o manifesto juntos.
+- Testes do catálogo em `app/src/test/java/br/com/nivo/volume/ThemeStylesTest.java`.
+- Mesma assinatura da 0.7.1: atualiza direto pelo aplicativo, por cima, sem desinstalar.
+
+## 0.7.0 — botões livres na lateral
 
 - Removida a barra lateral de volume e a moldura: ficam só os botões **+** e **−** livres, com o percentual solto entre eles, sem borda.
 - Cada toque em + ou − anda **1 ponto percentual**. Em canais em que o Android tem poucos degraus físicos, o NIVO guarda o percentual pedido e aplica o degrau do sistema mais próximo; se o volume mudar por fora (botão físico), o percentual exibido volta a ser o real.

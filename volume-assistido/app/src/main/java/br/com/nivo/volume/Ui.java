@@ -89,10 +89,23 @@ final class Ui {
             float gap=dp(context,Prefs.integer(context,"button_gap",32))*ratio;
             float ph=btn*2+gap,y=dp(context,54);
             float buttonsX=w-dp(context,22)-btn;
-            boolean neon=style==2||style==4||style==8||style>=12;
+            boolean neon=style==2||style==4||style==8||(style>=12&&style<=14);
             float minusY=y+btn+gap;
-            rect(c,buttonsX,y,buttonsX+btn,y+btn,dp(context,14),neon?ThemeStyles.tileBg(style):theme);
-            rect(c,buttonsX,minusY,buttonsX+btn,minusY+btn,dp(context,14),ThemeStyles.tileBg(style));
+            float corner=(style==17||style==21)?btn*.25f:btn*.42f;
+            if(style>=15){
+                for(int i=0;i<2;i++){
+                    float keyY=i==0?y:minusY;
+                    p.setShader(new LinearGradient(buttonsX,keyY,buttonsX+btn,keyY+btn,
+                        ThemeStyles.previewColors(style,accent,i==0),null,Shader.TileMode.CLAMP));
+                    r.set(buttonsX,keyY,buttonsX+btn,keyY+btn);
+                    c.drawRoundRect(r,corner,corner,p);p.setShader(null);
+                    p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(context,1.5f));p.setColor(theme);
+                    c.drawRoundRect(r,corner,corner,p);p.setStyle(Paint.Style.FILL);
+                }
+            }else{
+                rect(c,buttonsX,y,buttonsX+btn,y+btn,dp(context,14),neon?ThemeStyles.tileBg(style):theme);
+                rect(c,buttonsX,minusY,buttonsX+btn,minusY+btn,dp(context,14),ThemeStyles.tileBg(style));
+            }
             if(neon){
                 p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(context,1.5f));p.setColor(theme);
                 for(float keyY:new float[]{y,minusY}){
@@ -102,9 +115,10 @@ final class Ui {
                 p.setStyle(Paint.Style.FILL);
             }
             p.setTypeface(android.graphics.Typeface.create("sans-serif-medium",1));p.setTextSize(dp(context,24));
-            p.setTextAlign(Paint.Align.CENTER);p.setColor(neon?theme:0xFF08101A);
+            p.setTextAlign(Paint.Align.CENTER);
+            p.setColor(style>=15?ThemeStyles.previewInk(style,true):neon?theme:0xFF08101A);
             c.drawText("+",buttonsX+btn/2,y+btn/2+dp(context,8),p);
-            p.setColor(neon?theme:0xFFD8F7FF);
+            p.setColor(style>=15?ThemeStyles.previewInk(style,false):neon?theme:0xFFD8F7FF);
             c.drawText("−",buttonsX+btn/2,minusY+btn/2+dp(context,8),p);
             p.setColor(theme);p.setTextSize(dp(context,12));
             c.drawText("63%",buttonsX+btn/2,y+btn+gap/2+dp(context,4),p);

@@ -66,6 +66,19 @@ public class MainActivity extends Activity {
         if(detail!=null){TextView s=Ui.text(this,detail,12,Prefs.MUTED,false);
             LinearLayout.LayoutParams sp=lp(-1,-2);sp.topMargin=d(5);l.addView(s,sp);}
     }
+    /** Feedback tátil visual: encolhe 3% ao tocar, volta ao soltar. */
+    private void pressFeedback(View v){
+        v.setOnTouchListener((view,event)->{
+            int action=event.getActionMasked();
+            if(action==android.view.MotionEvent.ACTION_DOWN){
+                view.animate().scaleX(.97f).scaleY(.97f).setDuration(120).start();
+            }else if(action==android.view.MotionEvent.ACTION_UP
+                    ||action==android.view.MotionEvent.ACTION_CANCEL){
+                view.animate().scaleX(1f).scaleY(1f).setDuration(160).start();
+            }
+            return false;
+        });
+    }
     private void refreshService() {
         if (!Prefs.flag(this,"enabled",false)) return;
         Intent i=new Intent(this,FloatingService.class);
@@ -146,26 +159,47 @@ public class MainActivity extends Activity {
                 boolean selected=Prefs.integer(this,"style",1)==n;
                 int tint=ThemeStyles.highlight(n,a());
                 LinearLayout item=Ui.column(this);
-                item.setPadding(d(7),d(12),d(7),d(12));
+                item.setPadding(d(7),d(10),d(7),d(10));
                 item.setGravity(Gravity.CENTER_HORIZONTAL);
                 item.setBackground(Ui.rounded(selected?0xFF1E3244:Prefs.SURFACE,
                     d(17),selected?tint:Prefs.OUTLINE,d(selected?2:1)));
-                TextView mark=Ui.text(this,ThemeStyles.SYMBOLS[n],26,
-                    n==9?0xFF24354C:tint,true);
-                mark.setGravity(Gravity.CENTER);
-                mark.setBackground(Ui.rounded(ThemeStyles.tileBg(n),d(14),
-                    selected?tint:Prefs.OUTLINE,d(1)));
-                item.addView(mark,lp(49,43));
-                item.addView(Ui.gap(this,7));
+                // Prévia real e vertical, igual ao dock preso na lateral:
+                // botão +, porcentagem solta e botão − empilhados.
+                LinearLayout miniDock=Ui.column(this);
+                miniDock.setGravity(Gravity.CENTER_HORIZONTAL);
+                TextView miniPlus=Ui.text(this,"+",16,Prefs.TEXT,true);
+                miniPlus.setGravity(Gravity.CENTER);
+                TextView miniMinus=Ui.text(this,"−",16,Prefs.TEXT,true);
+                miniMinus.setGravity(Gravity.CENTER);
+                TextView miniMid=Ui.text(this,"40%",10,tint,true);
+                miniMid.setGravity(Gravity.CENTER);
+                ThemeStyles.applyDock(this,n,a(),.62f,miniDock,miniPlus,miniMinus,miniMid);
+                miniDock.setBackground(null);miniDock.setElevation(0);
+                miniMid.setBackground(null);
+                miniMid.setShadowLayer(d(2),0,d(1),0xCC000000);
+                ThemeStyles.outlineButton(this,n,a(),.62f,miniPlus,miniMinus);
+                miniPlus.setElevation(d(3));miniMinus.setElevation(d(3));
+                LinearLayout.LayoutParams plusParams=lp(32,32);
+                plusParams.gravity=Gravity.CENTER_HORIZONTAL;
+                miniDock.addView(miniPlus,plusParams);
+                LinearLayout.LayoutParams midParams=lp(44,18);
+                midParams.gravity=Gravity.CENTER_HORIZONTAL;
+                miniDock.addView(miniMid,midParams);
+                LinearLayout.LayoutParams minusParams=lp(32,32);
+                minusParams.gravity=Gravity.CENTER_HORIZONTAL;
+                miniDock.addView(miniMinus,minusParams);
+                item.addView(miniDock,lp(-1,82));
+                item.addView(Ui.gap(this,6));
                 TextView name=Ui.text(this,ThemeStyles.NAMES[n],11,
                     selected?Prefs.TEXT:Prefs.MUTED,true);
                 name.setGravity(Gravity.CENTER);
                 name.setSingleLine(false);
                 name.setMaxLines(2);
                 item.addView(name,lp(-1,32));
-                LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(0,d(115),1);
+                LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(0,d(140),1);
                 if(colIndex>0)ip.leftMargin=d(8);
                 styles.addView(item,ip);
+                pressFeedback(item);
                 item.setOnClickListener(v->{
                     int y=scroll.getScrollY();
                     Prefs.put(this,"style",style);
@@ -210,7 +244,7 @@ public class MainActivity extends Activity {
         settings.addView(Ui.gap(this,12));
         addSlider(settings,"Opacidade","opacity",40,100,92,"%",v->refreshService());
         settings.addView(Ui.gap(this,15));
-        sectionLabel(settings,"RGB infinito","No estilo RGB ∞, o contorno e os botões mudam de cor continuamente.");
+        sectionLabel(settings,"Luz RGB animada","Nos estilos RGB ∞, Prisma RGB, Halo RGB e Galáxia, o contorno e os botões mudam de cor continuamente.");
         settings.addView(Ui.gap(this,12));
         addSwitch(settings,"Animação RGB contínua","Permanece animando com a tela ligada e o controle visível","rgb_animate",true);
         settings.addView(Ui.gap(this,12));
