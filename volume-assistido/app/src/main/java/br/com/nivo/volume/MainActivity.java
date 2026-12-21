@@ -159,36 +159,44 @@ public class MainActivity extends Activity {
                 boolean selected=Prefs.integer(this,"style",1)==n;
                 int tint=ThemeStyles.highlight(n,a());
                 LinearLayout item=Ui.column(this);
-                item.setPadding(d(7),d(12),d(7),d(12));
+                item.setPadding(d(7),d(10),d(7),d(10));
                 item.setGravity(Gravity.CENTER_HORIZONTAL);
                 item.setBackground(Ui.rounded(selected?0xFF1E3244:Prefs.SURFACE,
                     d(17),selected?tint:Prefs.OUTLINE,d(selected?2:1)));
-                // Prévia real: os próprios botões + e − do estilo, em miniatura.
+                // Prévia real e vertical, igual ao dock preso na lateral:
+                // botão +, porcentagem solta e botão − empilhados.
                 LinearLayout miniDock=Ui.column(this);
-                TextView miniPlus=Ui.text(this,"+",17,Prefs.TEXT,true);
+                miniDock.setGravity(Gravity.CENTER_HORIZONTAL);
+                TextView miniPlus=Ui.text(this,"+",16,Prefs.TEXT,true);
                 miniPlus.setGravity(Gravity.CENTER);
-                TextView miniMinus=Ui.text(this,"−",17,Prefs.TEXT,true);
+                TextView miniMinus=Ui.text(this,"−",16,Prefs.TEXT,true);
                 miniMinus.setGravity(Gravity.CENTER);
-                TextView miniMid=Ui.text(this,"",10,tint,true);
+                TextView miniMid=Ui.text(this,"40%",10,tint,true);
+                miniMid.setGravity(Gravity.CENTER);
                 ThemeStyles.applyDock(this,n,a(),.62f,miniDock,miniPlus,miniMinus,miniMid);
                 miniDock.setBackground(null);miniDock.setElevation(0);
+                miniMid.setBackground(null);
+                miniMid.setShadowLayer(d(2),0,d(1),0xCC000000);
                 ThemeStyles.outlineButton(this,n,a(),.62f,miniPlus,miniMinus);
                 miniPlus.setElevation(d(3));miniMinus.setElevation(d(3));
-                LinearLayout miniRow=Ui.row(this);
-                miniRow.setGravity(Gravity.CENTER);
-                miniRow.addView(miniPlus,lp(34,34));
-                View miniGap=new View(this);
-                miniRow.addView(miniGap,lp(7,1));
-                miniRow.addView(miniMinus,lp(34,34));
-                item.addView(miniRow,lp(-1,38));
-                item.addView(Ui.gap(this,7));
+                LinearLayout.LayoutParams plusParams=lp(32,32);
+                plusParams.gravity=Gravity.CENTER_HORIZONTAL;
+                miniDock.addView(miniPlus,plusParams);
+                LinearLayout.LayoutParams midParams=lp(44,18);
+                midParams.gravity=Gravity.CENTER_HORIZONTAL;
+                miniDock.addView(miniMid,midParams);
+                LinearLayout.LayoutParams minusParams=lp(32,32);
+                minusParams.gravity=Gravity.CENTER_HORIZONTAL;
+                miniDock.addView(miniMinus,minusParams);
+                item.addView(miniDock,lp(-1,82));
+                item.addView(Ui.gap(this,6));
                 TextView name=Ui.text(this,ThemeStyles.NAMES[n],11,
                     selected?Prefs.TEXT:Prefs.MUTED,true);
                 name.setGravity(Gravity.CENTER);
                 name.setSingleLine(false);
                 name.setMaxLines(2);
                 item.addView(name,lp(-1,32));
-                LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(0,d(118),1);
+                LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(0,d(140),1);
                 if(colIndex>0)ip.leftMargin=d(8);
                 styles.addView(item,ip);
                 pressFeedback(item);
