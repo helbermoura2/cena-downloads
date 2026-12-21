@@ -75,10 +75,17 @@ public class FloatingService extends Service {
     private int a(){return Prefs.accent(this);}
     private int buttonDp(){return Math.max(38,Math.min(92,Prefs.integer(this,"button_size",52)));}
     private int gapDp(){return Math.max(28,Math.min(116,Prefs.integer(this,"button_gap",32)));}
-    private boolean showQuickSlider(){return Prefs.flag(this,"quick_slider",true);}
-    private int sliderWidth(){return Math.max(dp(44),s(44));}
-    private int dockWidth(){return s(buttonDp()+10)+(showQuickSlider()?sliderWidth()+s(5):0);}
+    private int dockWidth(){return s(buttonDp()+10);}
     private int dockHeight(){return s(buttonDp()*2+gapDp()+10);}
+    private int sideMargin(){return dp(6);}
+    private boolean rightSide(){
+        return VolumeMath.isRightSide(collapsedX,dockWidth(),screenWidth());
+    }
+    /** Prende o controle recolhido na lateral mais próxima, nunca no meio. */
+    private void snapCollapsed(){
+        collapsedX=VolumeMath.snapX(collapsedX,dockWidth(),screenWidth(),sideMargin());
+        if(!expanded)params.x=collapsedX;
+    }
     private void clampDock(){
         if(params==null)return;
         int width=expanded?Math.min(s(288),screenWidth()-dp(18)):dockWidth();
@@ -111,8 +118,10 @@ public class FloatingService extends Service {
             startForeground(NOTIFICATION_ID, notification());
             if(frame==null) addOverlay();
             else if(ACTION_REFRESH.equals(action)) {
+                snapCollapsed();
                 if(expanded) {
-                    params.x=Math.max(0,Math.min(params.x,screenWidth()-Math.min(s(288),screenWidth()-dp(18))));
+                    params.x=VolumeMath.panelX(rightSide(),
+                            Math.min(s(288),screenWidth()-dp(18)),screenWidth(),dp(8));
                     params.y=Math.max(dp(24),Math.min(params.y,screenHeight()-s(410)));
                 }
                 clampDock();
@@ -171,6 +180,8 @@ public class FloatingService extends Service {
         params.x=collapsedX;
         params.y=collapsedY;
         clampDock();
+        collapsedY=params.y;
+        snapCollapsed();
         params.alpha=Prefs.integer(this,"opacity",92)/100f;
         frame=new FrameLayout(this);
         wm.addView(frame,params);
@@ -180,13 +191,17 @@ public class FloatingService extends Service {
         if(frame==null)return;
         params.alpha=Prefs.integer(this,"opacity",92)/100f;
         if(expansion){
-            collapsedX=params.x;collapsedY=params.y;
-            params.x=Math.min(params.x,Math.max(0,screenWidth()-s(296)-dp(10)));
+            snapCollapsed();
+            collapsedY=params.y;
+            params.x=VolumeMath.panelX(rightSide(),
+                    Math.min(s(288),screenWidth()-dp(18)),screenWidth(),dp(8));
             params.y=Math.min(params.y,Math.max(dp(24),screenHeight()-s(410)));
         }else{
+            snapCollapsed();
             params.x=collapsedX;
             params.y=collapsedY;
             clampDock();
+            collapsedY=params.y;
         }
         wm.updateViewLayout(frame,params);
     }
@@ -211,97 +226,70 @@ public class FloatingService extends Service {
         restartRGB();
     }
     private void showCollapsed(){
-        // Preserva +, -, arraste, porcentagem e a posição salvas em todos os temas.
+        // Dois botões livres, sem barra nem borda: só + , percentual solto e −.
         int style=Prefs.integer(this,"style",1);
         int size=s(buttonDp());
         LinearLayout dock=Ui.column(this);
         dock.setGravity(Gravity.CENTER);
         dock.setPadding(s(5),s(5),s(5),s(5));
+        dock.setBackground(null);
+        dock.setElevation(0);
 
         TextView plus=Ui.text(this,"+",Math.max(20,(int)(buttonDp()*.60f)),0xFF07131D,true);
         plus.setGravity(Gravity.CENTER);
-        plus.setContentDescription("Aumentar volume de "+NAMES[selected]);
+        plus.setContentDescription("Aumentar volume de "+NAMES[selected]+" em 1 por cento");
         dock.addView(plus,new LinearLayout.LayoutParams(size,size));
 
         TextView percentage=Ui.text(this,"",12,a(),true);
         percentage.setGravity(Gravity.CENTER);
+        percentage.setBackground(null);
+        percentage.setShadowLayer(dp(3),0,dp(1),0xCC000000);
         percentage.setContentDescription("Arraste para mover o controle; toque para abrir o painel completo");
         dock.addView(percentage,new LinearLayout.LayoutParams(size,s(gapDp())));
 
         TextView minus=Ui.text(this,"−",Math.max(20,(int)(buttonDp()*.60f)),Prefs.TEXT,true);
         minus.setGravity(Gravity.CENTER);
-        minus.setContentDescription("Diminuir volume de "+NAMES[selected]);
+        minus.setContentDescription("Diminuir volume de "+NAMES[selected]+" em 1 por cento");
         dock.addView(minus,new LinearLayout.LayoutParams(size,size));
 
         ThemeStyles.applyDock(this,style,a(),scale(),dock,plus,minus,percentage);
-        boolean separate=Prefs.flag(this,"separate_buttons",true);
-        if(separate){
-            dock.setBackground(null);dock.setElevation(0);
-            percentage.setBackground(Ui.rounded(0xFF111B28,s(14),ThemeStyles.highlight(style,a()),dp(1)));
-            ThemeStyles.outlineButton(this,style,a(),scale(),plus,minus);
-        }
-        LinearLayout controls=Ui.row(this);
-        controls.setGravity(Gravity.CENTER_VERTICAL);
-        boolean sliderRight=Prefs.flag(this,"quick_slider_right",false);
-        SeekBar slider=showQuickSlider()?quickSlider(controls,sliderRight,dock,percentage,style):null;
-        if(slider==null)controls.addView(dock);
-        frame.addView(controls);
+        dock.setBackground(null);dock.setElevation(0);
+        percentage.setBackground(null);
+        ThemeStyles.outlineButton(this,style,a(),scale(),plus,minus);
+        plus.setElevation(dp(7));minus.setElevation(dp(7));
+        frame.addView(dock);
         if(style==4){
-            if(dock.getBackground() instanceof GradientDrawable)rgbDockBackground=(GradientDrawable)dock.getBackground();
             rgbPlus=plus;rgbMinus=minus;
         }
         updateQuickPercentage(percentage);
         plus.setOnClickListener(v->{
             v.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
-            quickStep(1,percentage);if(slider!=null)slider.setProgress(audio.getStreamVolume(STREAMS[selected]));
+            quickStep(1,percentage);
         });
         minus.setOnClickListener(v->{
             v.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
-            quickStep(-1,percentage);if(slider!=null)slider.setProgress(audio.getStreamVolume(STREAMS[selected]));
+            quickStep(-1,percentage);
         });
         percentage.setOnTouchListener(this::dragOrOpen);
     }
-    private SeekBar quickSlider(LinearLayout controls,boolean right,View dock,TextView percentage,int style){
-        int stream=STREAMS[selected],width=sliderWidth(),height=dockHeight();
-        FrameLayout rail=new FrameLayout(this);
-        rail.setClipChildren(false);rail.setClipToPadding(false);
-        rail.setBackground(Ui.rounded(0xF0111B28,s(20),0xFF435368,dp(1)));
-        SeekBar slider=new SeekBar(this);
-        slider.setContentDescription("Volume de "+NAMES[selected]);
-        slider.setRotation(-90);
-        slider.setMax(audio.getStreamMaxVolume(stream));
-        if(Build.VERSION.SDK_INT>=28)slider.setMin(audio.getStreamMinVolume(stream));
-        slider.setProgress(audio.getStreamVolume(stream));
-        int tint=ThemeStyles.highlight(style,a());
-        slider.setProgressTintList(ColorStateList.valueOf(tint));
-        slider.setThumbTintList(ColorStateList.valueOf(tint));
-        slider.setProgressBackgroundTintList(ColorStateList.valueOf(0xFF435368));
-        rail.addView(slider,new FrameLayout.LayoutParams(height,width,Gravity.CENTER));
-        LinearLayout.LayoutParams railParams=new LinearLayout.LayoutParams(width,height);
-        if(right){controls.addView(dock);railParams.leftMargin=s(5);controls.addView(rail,railParams);}
-        else{railParams.rightMargin=s(5);controls.addView(rail,railParams);controls.addView(dock);}
-        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
-            @Override public void onProgressChanged(SeekBar bar,int value,boolean fromUser){
-                if(!fromUser)return;
-                if(value!=audio.getStreamVolume(stream))changeVolume(stream,value);
-                updateQuickPercentage(percentage);
-            }
-            @Override public void onStartTrackingTouch(SeekBar bar){}
-            @Override public void onStopTrackingTouch(SeekBar bar){bar.setProgress(audio.getStreamVolume(stream));}
-        });
-        return slider;
+    private int displayPercent(int stream){
+        int max=Math.max(1,audio.getStreamMaxVolume(stream));
+        int index=Math.max(0,audio.getStreamVolume(stream));
+        int target=Prefs.integer(this,"target_percent_"+stream,-1);
+        return VolumeMath.displayPercent(target,index,max);
+    }
+    private void setPercent(int stream,int percent){
+        int max=Math.max(1,audio.getStreamMaxVolume(stream));
+        int target=VolumeMath.clampPercent(percent);
+        Prefs.put(this,"target_percent_"+stream,target);
+        changeVolume(stream,VolumeMath.indexForPercent(target,max));
     }
     private void updateQuickPercentage(TextView label){
-        int stream=STREAMS[selected];
-        int max=Math.max(1,audio.getStreamMaxVolume(stream));
-        int actual=Math.max(0,audio.getStreamVolume(stream));
-        label.setText((int)Math.round(100.0*actual/max)+"%");
+        label.setText(displayPercent(STREAMS[selected])+"%");
     }
     private void quickStep(int delta,TextView label){
         int stream=STREAMS[selected];
-        int next=Math.max(0,Math.min(audio.getStreamMaxVolume(stream),
-                audio.getStreamVolume(stream)+delta));
-        changeVolume(stream,next);
+        setPercent(stream,VolumeMath.stepPercent(displayPercent(stream),delta));
         updateQuickPercentage(label);
     }
         private boolean dragOrOpen(View view, MotionEvent event) {
@@ -325,6 +313,9 @@ public class FloatingService extends Service {
             case MotionEvent.ACTION_UP:
                 if(moved){
                     collapsedX=params.x;collapsedY=params.y;
+                    snapCollapsed();
+                    params.x=collapsedX;
+                    wm.updateViewLayout(frame,params);
                     Prefs.put(this,"position_x",collapsedX);
                     Prefs.put(this,"position_y",collapsedY);
                 }else{
@@ -343,21 +334,25 @@ public class FloatingService extends Service {
         return t;
     }
     private void showExpanded(){
-        int panelW=Math.min(s(288),screenWidth()-dp(18));
+        int panelW=Math.min(s(292),screenWidth()-dp(16));
         LinearLayout box=Ui.column(this);
-        box.setPadding(s(17),s(15),s(17),s(18));
+        box.setPadding(s(19),s(17),s(19),s(19));
+        box.setElevation(dp(18));
         int style=Prefs.integer(this,"style",1);
-        int background=style==0?0xFF101723:style==1?0xF0223041:style==3?0xFF211934:
-            style==5?0xE4334D65:style==6?0xFF283340:style==7?0xFF141A1B:
+        int background=style==0?0xFF101723:style==1?0xFF1B2A3D:style==3?0xFF211934:
+            style==5?0xFF334D65:style==6?0xFF283340:style==7?0xFF141A1B:
             style==8?0xFF261637:style==9?0xFF263547:style==10?0xFF0A1711:
             style==11?0xFF49334D:0xFF090F1B;
-        GradientDrawable panelBg=Ui.rounded(background,s(25),
-            style>=5?ThemeStyles.highlight(style,a()):style>=2?a():0xFF3D5367,dp(style>=2?2:1));
+        int highlight=ThemeStyles.highlight(style,a());
+        GradientDrawable panelBg=Ui.gradient(
+            new int[]{background,0xFF070D16},s(27),
+            style>=2?highlight:0xFF3D5367);
+        panelBg.setStroke(dp(1),style>=2?highlight:0xFF3D5367);
         box.setBackground(panelBg);
         if(style==4)rgbDockBackground=panelBg;
         frame.addView(box,new FrameLayout.LayoutParams(panelW,-2));
         LinearLayout heading=Ui.row(this);
-        TextView label=Ui.text(this,"◖   N I V O",15,a(),true);
+        TextView label=Ui.text(this,"◖   N I V O",16,a(),true);
         label.setLetterSpacing(.09f);
         heading.addView(label,new LinearLayout.LayoutParams(0,s(42),1));
         TextView minimize=pill("–",0xFF253347,Prefs.TEXT,40,36);
@@ -371,12 +366,12 @@ public class FloatingService extends Service {
             final int index=i;
             LinearLayout cell=Ui.column(this);
             cell.setGravity(Gravity.CENTER);
-            int bg=i==selected?0xFF2A4861:0xFF182535;
-            cell.setBackground(Ui.rounded(bg,s(13),i==selected?a():0,s(i==selected?1:0)));
-            TextView symbol=Ui.text(this,ICONS[i],18,i==selected?a():Prefs.MUTED,true);
+            int bg=i==selected?0xFF2A4861:0xFF141F2E;
+            cell.setBackground(Ui.rounded(bg,s(15),i==selected?a():0xFF26384C,dp(1)));
+            TextView symbol=Ui.text(this,ICONS[i],19,i==selected?a():Prefs.MUTED,true);
             symbol.setGravity(Gravity.CENTER);
             cell.addView(symbol);
-            TextView name=Ui.text(this,NAMES[i],8,i==selected?Prefs.TEXT:Prefs.MUTED,true);
+            TextView name=Ui.text(this,NAMES[i],9,i==selected?Prefs.TEXT:Prefs.MUTED,true);
             name.setGravity(Gravity.CENTER);cell.addView(name);
             LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,s(62),1);
             if(i>0)cp.leftMargin=s(5);
@@ -392,11 +387,10 @@ public class FloatingService extends Service {
         box.addView(Ui.gap(this,9));
 
         int stream=STREAMS[selected];
-        int max=Math.max(1,audio.getStreamMaxVolume(stream));
-        int current=Math.max(0,audio.getStreamVolume(stream));
-        percentage.setText((int)Math.round(100.0*current/max)+"%");
+        int current=displayPercent(stream);
+        percentage.setText(current+"%");
         SeekBar seek=new SeekBar(this);
-        seek.setMax(max);
+        seek.setMax(100);
         seek.setProgress(current);
         seek.setProgressTintList(ColorStateList.valueOf(a()));
         seek.setProgressBackgroundTintList(ColorStateList.valueOf(0xFF40526A));
@@ -405,10 +399,8 @@ public class FloatingService extends Service {
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
             @Override public void onProgressChanged(SeekBar bar,int val,boolean fromUser){
                 if(fromUser){
-                    changeVolume(stream,val);
-                    int actual=Math.max(0,audio.getStreamVolume(stream));
-                    percentage.setText((int)Math.round(100.0*actual/max)+"%");
-                    if(actual!=val)bar.setProgress(actual);
+                    setPercent(stream,val);
+                    percentage.setText(displayPercent(stream)+"%");
                 }
             }
             @Override public void onStartTrackingTouch(SeekBar bar){handler.removeCallbacks(autoCollapse);}
@@ -424,12 +416,12 @@ public class FloatingService extends Service {
         buttons.addView(volumeIcon,new LinearLayout.LayoutParams(s(55),s(50)));
         TextView plus=pill("+",a(),0xFF06111D,77,50);
         buttons.addView(plus,new LinearLayout.LayoutParams(0,s(50),1));
-        minus.setOnClickListener(v->step(stream,-1,seek,percentage,max));
-        plus.setOnClickListener(v->step(stream,1,seek,percentage,max));
+        minus.setOnClickListener(v->step(stream,-1,seek,percentage));
+        plus.setOnClickListener(v->step(stream,1,seek,percentage));
         box.addView(buttons);
         if(style==4){rgbPlus=plus;rgbMinus=minus;}
         box.addView(Ui.gap(this,15));
-        TextView foot=Ui.text(this,"ARRASTE O LOGO PARA MOVER",10,Prefs.MUTED,true);
+        TextView foot=Ui.text(this,"ARRASTE PARA A LATERAL • + E − DE 1 EM 1",9,Prefs.MUTED,true);
         foot.setGravity(Gravity.CENTER);foot.setLetterSpacing(.1f);
         box.addView(foot);
         heading.setOnTouchListener((v,e)->{
@@ -444,6 +436,9 @@ public class FloatingService extends Service {
             }
             if(e.getActionMasked()==MotionEvent.ACTION_UP){
                 collapsedX=params.x;collapsedY=params.y;
+                snapCollapsed();
+                params.x=VolumeMath.panelX(rightSide(),panelW,screenWidth(),dp(8));
+                wm.updateViewLayout(frame,params);
                 Prefs.put(this,"position_x",collapsedX);
                 Prefs.put(this,"position_y",collapsedY);
                 scheduleCollapse();return true;
@@ -457,12 +452,11 @@ public class FloatingService extends Service {
         catch(Exception ignored){}
         scheduleCollapse();
     }
-    private void step(int stream,int delta,SeekBar bar,TextView percentage,int max){
-        int next=Math.max(0,Math.min(max,audio.getStreamVolume(stream)+delta));
-        changeVolume(stream,next);
-        int actual=audio.getStreamVolume(stream);
+    private void step(int stream,int delta,SeekBar bar,TextView percentage){
+        setPercent(stream,VolumeMath.stepPercent(displayPercent(stream),delta));
+        int actual=displayPercent(stream);
         bar.setProgress(actual);
-        percentage.setText((int)Math.round(actual*100.0/max)+"%");
+        percentage.setText(actual+"%");
     }
     private void scheduleCollapse(){
         handler.removeCallbacks(autoCollapse);
@@ -486,8 +480,14 @@ public class FloatingService extends Service {
         super.onConfigurationChanged(config);
         if(frame==null)return;
         clampDock();
-        collapsedX=Math.max(0,Math.min(collapsedX,Math.max(0,screenWidth()-dockWidth())));
         collapsedY=Math.max(dp(24),Math.min(collapsedY,Math.max(dp(24),screenHeight()-dockHeight()-dp(28))));
+        snapCollapsed();
+        if(expanded){
+            params.x=VolumeMath.panelX(rightSide(),
+                    Math.min(s(292),screenWidth()-dp(16)),screenWidth(),dp(8));
+        }else{
+            params.x=collapsedX;
+        }
         wm.updateViewLayout(frame,params);
         render();
     }
