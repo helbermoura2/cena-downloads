@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "0.7.0",
-  "apkUrl": "https://github.com/helbermoura2/cena-downloads/releases/download/nivo-v0.7.0/NIVO-Volume-0.7.0.apk",
-  "notes": "NIVO 0.7.0. Botões + e − livres presos na lateral, volume de 1 em 1 e painel renovado. Nova assinatura: desinstale a versão 0.6.0 antes de instalar a 0.7.0.",
-  "sha256": "1e8caffbc923346b6a02264b5b64eff80320e29118acf775f67e18a7c9cb679b",
+  "versionCode": 8,
+  "versionName": "0.7.1",
+  "apkUrl": "https://github.com/helbermoura2/cena-downloads/releases/download/nivo-v0.7.1/NIVO-Volume-0.7.1.apk",
+  "notes": "NIVO 0.7.1. Corrige a instalação da 0.7.0. Botões + e − livres presos na lateral, volume de 1 em 1 e painel renovado. Nova assinatura: desinstale a versão 0.6.0 antes de instalar.",
+  "sha256": "cd54114f0227c25d88add01e593c72e3bfeb2050fe56ab15e265a8d59b4598e1",
   "certificateSha256": "460ed8475fadc43c12e4453a40605cb672cac020b1c5c070e15ef0ebc96e9eec"
 }
