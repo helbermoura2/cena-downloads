@@ -84,26 +84,11 @@ final class Ui {
             p.setTypeface(android.graphics.Typeface.create("sans-serif-medium",0));
             p.setTextSize(dp(context,11));p.setColor(0xFFABB9CF);
             c.drawText("PRÉVIA DO SEU CONTROLE",dp(context,36),dp(context,37),p);
-            boolean separate=Prefs.flag(context,"separate_buttons",true);
-            boolean slider=Prefs.flag(context,"quick_slider",true);
-            boolean right=Prefs.flag(context,"quick_slider_right",false);
             float ratio=Math.min(1f,(h-dp(context,96))/dp(context,Prefs.integer(context,"button_size",52)*2+Prefs.integer(context,"button_gap",32)+10));
             float btn=dp(context,Prefs.integer(context,"button_size",52))*ratio;
             float gap=dp(context,Prefs.integer(context,"button_gap",32))*ratio;
-            float railWidth=dp(context,32),space=dp(context,8);
-            float width=btn+(slider?railWidth+space:0);
-            float ph=btn*2+gap,y=dp(context,54),x=(w-width)/2;
-            float buttonsX=slider&&!right?x+railWidth+space:x;
-            if(!separate)rect(c,buttonsX-space,y-space,buttonsX+btn+space,y+ph+space,dp(context,20),ThemeStyles.tileBg(style));
-            if(slider){
-                float railX=right?buttonsX+btn+space:x;
-                rect(c,railX,y,railX+railWidth,y+ph,dp(context,15),0xFF101B29);
-                float railCenter=railX+railWidth/2;
-                float top=y+dp(context,12),bottom=y+ph-dp(context,12),thumb=bottom-(bottom-top)*.63f;
-                rect(c,railCenter-dp(context,2),top,railCenter+dp(context,2),bottom,dp(context,2),0xFF455368);
-                rect(c,railCenter-dp(context,2),thumb,railCenter+dp(context,2),bottom,dp(context,2),theme);
-                p.setColor(theme);c.drawCircle(railCenter,thumb,dp(context,5),p);
-            }
+            float ph=btn*2+gap,y=dp(context,54);
+            float buttonsX=w-dp(context,22)-btn;
             boolean neon=style==2||style==4||style==8||style>=12;
             float minusY=y+btn+gap;
             rect(c,buttonsX,y,buttonsX+btn,y+btn,dp(context,14),neon?ThemeStyles.tileBg(style):theme);
@@ -125,7 +110,7 @@ final class Ui {
             c.drawText("63%",buttonsX+btn/2,y+btn+gap/2+dp(context,4),p);
             p.setTextAlign(Paint.Align.LEFT);
             p.setColor(0xFFB5C1D2);p.setTextSize(dp(context,10));p.setTypeface(android.graphics.Typeface.create("sans-serif",0));
-            c.drawText("ARRASTE • AJUSTE • RECOLHA",dp(context,30),h-dp(context,20),p);
+            c.drawText("LATERAL • 1 EM 1 • SEM MOLDURA",dp(context,30),h-dp(context,20),p);
         }
     }
 }

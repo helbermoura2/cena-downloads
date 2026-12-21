@@ -59,11 +59,18 @@ main{max-width:490px;margin:auto}header{display:flex;gap:12px;align-items:center
 .rgb-active .dock[data-style="rgb"]{animation:nivoRainbow var(--rgbDuration) linear infinite}
 @keyframes nivoRainbow{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.rgb-active .dock[data-style="rgb"]{animation-duration:24s}}
+
+/* Botões livres: sem barra, sem moldura, percentual solto */
+.dock,.dock[data-style]{background:transparent!important;border:0!important;box-shadow:none!important;padding:0}
+.dock button{box-shadow:0 10px 24px #000a}
+.dock .mid{background:transparent;text-shadow:0 1px 6px #000}
+.stage .center{justify-content:flex-end;padding-right:14px}
+.panel{border-radius:26px;background:linear-gradient(160deg,#1d2f45,#0a1220);border:1px solid #476075;box-shadow:0 22px 48px #000b;padding:22px}
 </style></head><body><main>
 <header><div class="logo">◖</div><div><b>NIVO</b><small>CONTROLE DE VOLUME</small></div><span>CONCEITO 0.4</span></header>
 <div class="eyebrow">MENOS BOTÕES. MAIS CONTROLE.</div>
 <h1>O volume na<br/>ponta do dedo.</h1>
-<p><b>+ e −</b> sempre visíveis. Agora com 12 designs, além de tamanho, distância e RGB animado. Arraste pelo percentual para mover o controle ou toque para abrir o painel completo.</p>
+<p><b>+ e −</b> sempre visíveis. Agora com 12 designs, além de tamanho, distância e RGB animado. Botões livres, sem barra e sem moldura, presos na lateral. Cada toque anda 1%. Arraste pelo percentual para trocar de lado ou toque para abrir o painel completo.</p>
 <section class="stage"><div class="kicker">PRÉVIA INTERATIVA • VOLUME SIMULADO</div><div class="center"><div class="dock" data-style="glass"><button class="up" data-action="plus">+</button><div class="mid" data-value>63%</div><button class="down" data-action="minus">−</button></div></div></section>
 <div class="card"><div class="row"><div><strong>Botões flutuantes</strong><div class="muted">Aparecerão por cima desta página</div></div><button id="show">Ativar</button></div></div>
 <h2>Personalização</h2><div class="card"><strong>Cor de destaque</strong><div class="colors"><button class="active" style="background:#65ddfd" data-color="#65ddfd"></button><button style="background:#528dff" data-color="#528dff"></button><button style="background:#b39aff" data-color="#b39aff"></button><button style="background:#ffad73" data-color="#ffad73"></button><button style="background:#75e7b6" data-color="#75e7b6"></button></div>
@@ -93,7 +100,7 @@ main{max-width:490px;margin:auto}header{display:flex;gap:12px;align-items:center
 <div class="panel"><div class="row"><strong style="color:var(--c)">N I V O</strong><button id="close">×</button></div><label>Categoria <select id="stream"><option>Mídia</option><option>Toque</option><option>Notificações</option><option>Alarme</option></select></label><label>Volume <span data-value>63%</span><input type="range" id="volume" min="0" max="100" value="63"></label><div class="row"><button data-action="minus">−</button><button data-action="plus">+</button></div></div></div>
 <script>
 (()=>{let vol=63;const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);function volume(n){vol=Math.max(0,Math.min(100,n));all('[data-value]').forEach(e=>e.textContent=vol+'%');q('#volume').value=vol}
-all('[data-action=plus]').forEach(e=>e.onclick=()=>volume(vol+5));all('[data-action=minus]').forEach(e=>e.onclick=()=>volume(vol-5));q('#volume').oninput=e=>volume(+e.target.value);
+all('[data-action=plus]').forEach(e=>e.onclick=()=>volume(vol+1));all('[data-action=minus]').forEach(e=>e.onclick=()=>volume(vol-1));q('#volume').oninput=e=>volume(+e.target.value);
 all('[data-color]').forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--c',b.dataset.color);all('[data-color]').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
 q('#btnsize').oninput=e=>{document.documentElement.style.setProperty('--btn',e.target.value+'px');q('#btnsz').textContent=e.target.value+' dp'};
 q('#gap').oninput=e=>{document.documentElement.style.setProperty('--btn-gap',e.target.value+'px');q('#gaplabel').textContent=e.target.value+' dp'};
@@ -111,5 +118,5 @@ q('#close').onclick=()=>q('#overlay').classList.remove('open');
 let drag;const h=q('#handle'),f=q('#overlay');
 h.onpointerdown=e=>{h.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,left:f.getBoundingClientRect().left,top:f.getBoundingClientRect().top,moved:false}};
 h.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>8)drag.moved=true;if(drag.moved){f.style.right='auto';f.style.left=Math.max(0,Math.min(window.innerWidth-f.offsetWidth,drag.left+dx))+'px';f.style.top=Math.max(0,Math.min(window.innerHeight-f.offsetHeight,drag.top+dy))+'px'}};
-h.onpointerup=e=>{if(drag&&!drag.moved)f.classList.add('open');drag=null};volume(vol)})();
+h.onpointerup=e=>{if(drag&&!drag.moved)f.classList.add('open');else if(drag){let r=f.getBoundingClientRect();f.style.left=(r.left+r.width/2<window.innerWidth/2?6:window.innerWidth-r.width-6)+'px'}drag=null};volume(vol)})();
 </script></body></html>

@@ -194,11 +194,10 @@ public class MainActivity extends Activity {
 
         h(root,"Controle flutuante");
         LinearLayout layout=card(17);
-        addSwitch(layout,"Botões separados","Mostra + e − sem a moldura externa","separate_buttons",true);
-        layout.addView(Ui.gap(this,12));
-        addSwitch(layout,"Barra lateral de volume","Toque ou arraste para ajustar na hora","quick_slider",true);
-        layout.addView(Ui.gap(this,12));
-        addSwitch(layout,"Barra à direita","Desative para deixar a barra à esquerda dos botões","quick_slider_right",false);
+        sectionLabel(layout,"Botões livres na lateral",
+                "Sem barra e sem moldura: só + e −, presos na lateral da tela. "
+                + "Cada toque anda 1% e o percentual fica solto entre os botões. "
+                + "Arraste pelo percentual para trocar de lado ou toque para abrir o painel.");
         root.addView(layout);
 
         h(root,"Ajuste os detalhes");
@@ -250,7 +249,6 @@ public class MainActivity extends Activity {
         Switch sw=new Switch(this);sw.setThumbTintList(ColorStateList.valueOf(a()));
         sw.setChecked(Prefs.flag(this,key,fallback));sw.setOnCheckedChangeListener((b,checked)->{
             Prefs.put(this,key,checked);refreshService();
-            if(key.equals("separate_buttons")||key.startsWith("quick_slider"))rebuild(scroll.getScrollY());
         });row.addView(sw);parent.addView(row);
     }
     interface IntChange {void accept(int value);}
