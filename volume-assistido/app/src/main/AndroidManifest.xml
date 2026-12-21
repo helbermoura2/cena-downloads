@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="9"
+    android:versionName="0.7.2">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
@@ -24,7 +27,7 @@
         </activity>
         <provider
             android:name=".UpdateApkProvider"
-            android:authorities="${applicationId}.updatefiles"
+            android:authorities="br.com.nivo.volume.updatefiles"
             android:exported="false"
             android:grantUriPermissions="true"/>
         <service

@@ -66,11 +66,61 @@ main{max-width:490px;margin:auto}header{display:flex;gap:12px;align-items:center
 .dock .mid{background:transparent;text-shadow:0 1px 6px #000}
 .stage .center{justify-content:flex-end;padding-right:14px}
 .panel{border-radius:26px;background:linear-gradient(160deg,#1d2f45,#0a1220);border:1px solid #476075;box-shadow:0 22px 48px #000b;padding:22px}
+
+/* 0.7.2 — oito estilos novos */
+.variant[data-style="neon-gelo"]{background:linear-gradient(130deg,#12303d,#08141c);color:#8df0ff}
+.variant[data-style="neon-violeta"]{background:linear-gradient(130deg,#331a55,#140a26);color:#dcb4ff}
+.variant[data-style="neon-lima"]{background:linear-gradient(130deg,#263d16,#101c08);color:#c6ff7a}
+.variant[data-style="prisma"]{background:linear-gradient(120deg,#ff5c8a,#ffb84d,#4de3a7,#4ca0ff,#b06cff);color:#1b0b24;font-weight:800}
+.variant[data-style="halo"]{background:#070d16;color:#9febff;border-color:#6ee7ff;box-shadow:0 0 14px #6ee7ff55}
+.variant[data-style="ouro"]{background:linear-gradient(135deg,#3a2a0c,#14100a);color:#f3c969;border-color:#c79a45}
+.variant[data-style="safira"]{background:linear-gradient(135deg,#173f9e,#07122b);color:#b9d6ff}
+.variant[data-style="esmeralda"]{background:linear-gradient(135deg,#0b7a55,#041a12);color:#b8ffe0}
+.variant[data-style="rubi"]{background:linear-gradient(135deg,#b3123f,#1c0510);color:#ffd3da}
+.variant[data-style="obsidiana"]{background:linear-gradient(135deg,#2b323c,#05070a);color:#d7dee8}
+.variant[data-style="galaxia"]{background:linear-gradient(130deg,#3b1d70,#0b2a52,#5c1d52);color:#e6d9ff}
+.dock button{transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.dock button:active{transform:scale(.97)}
+.dock[data-style="neon-gelo"] .up{background:#0b2530;border:2px solid #66e9ff;color:#66e9ff}
+.dock[data-style="neon-gelo"] .down{background:#0b2530;border:2px solid #66e9ff;color:#66e9ff}
+.dock[data-style="neon-gelo"] .mid{color:#66e9ff}
+.dock[data-style="neon-violeta"] .up{background:#24143c;border:2px solid #d6a0ff;color:#d6a0ff}
+.dock[data-style="neon-violeta"] .down{background:#24143c;border:2px solid #d6a0ff;color:#d6a0ff}
+.dock[data-style="neon-violeta"] .mid{color:#d6a0ff}
+.dock[data-style="neon-lima"] .up{background:#1b2813;border:2px solid #b7f952;color:#b7f952}
+.dock[data-style="neon-lima"] .down{background:#1b2813;border:2px solid #b7f952;color:#b7f952}
+.dock[data-style="neon-lima"] .mid{color:#b7f952}
+.dock[data-style="prisma"] .up{background:linear-gradient(135deg,#ff5c8a,#ffb84d,#4de3a7,#4ca0ff,#b06cff);border:1px solid #fff;color:#1b0b24;border-radius:50%;box-shadow:0 0 26px #ff5c8a66,0 10px 24px #000a}
+.dock[data-style="prisma"] .down{background:linear-gradient(145deg,#24142e,#10182b);border:2px solid #6ee7ff;color:#bff3ff;border-radius:50%}
+.dock[data-style="prisma"] .mid{color:#ffd3e2}
+.dock[data-style="halo"] .up{background:radial-gradient(circle at 35% 30%,#1d3550,#070d16 72%);border:3px solid #6ee7ff;color:#dff8ff;border-radius:50%;box-shadow:0 0 24px #6ee7ff88,0 10px 24px #000a}
+.dock[data-style="halo"] .down{background:radial-gradient(circle at 35% 30%,#241a3d,#05090f 72%);border:3px solid #b06cff;color:#e9dcff;border-radius:50%;box-shadow:0 0 24px #b06cff66,0 10px 24px #000a}
+.dock[data-style="halo"] .mid{color:#9febff}
+.dock[data-style="ouro"] .up{background:linear-gradient(140deg,#ffe9a8,#f3c969,#b9822e);border:1px solid #fff3c4;color:#2a1b03;border-radius:15px;box-shadow:0 0 22px #f3c96955,0 10px 24px #000a}
+.dock[data-style="ouro"] .down{background:linear-gradient(145deg,#241a08,#0d0a05);border:1px solid #c79a45;color:#f3c969;border-radius:15px}
+.dock[data-style="ouro"] .mid{color:#f3c969}
+.dock[data-style="safira"] .up{background:linear-gradient(145deg,#b9d6ff,#4c8dff,#173f9e);border:1px solid #dcebff;color:#061633;border-radius:50%;box-shadow:0 0 24px #4c8dff66,0 10px 24px #000a}
+.dock[data-style="safira"] .down{background:linear-gradient(145deg,#10244d,#07122b);border:1px solid #3e6fd6;color:#b9d6ff;border-radius:50%}
+.dock[data-style="safira"] .mid{color:#9cc2ff}
+.dock[data-style="esmeralda"] .up{background:linear-gradient(145deg,#b8ffe0,#2ed39b,#0b7a55);border:1px solid #dffff0;color:#032116;border-radius:50%;box-shadow:0 0 24px #2ed39b66,0 10px 24px #000a}
+.dock[data-style="esmeralda"] .down{background:linear-gradient(145deg,#0a2e21,#041a12);border:1px solid #1f9e73;color:#b8ffe0;border-radius:50%}
+.dock[data-style="esmeralda"] .mid{color:#7defc2}
+.dock[data-style="rubi"] .up{background:linear-gradient(145deg,#ffd3da,#ff5c74,#b3123f);border:1px solid #ffe3e8;color:#33060f;border-radius:50%;box-shadow:0 0 24px #ff5c7466,0 10px 24px #000a}
+.dock[data-style="rubi"] .down{background:linear-gradient(145deg,#38101f,#1c0510);border:1px solid #c23a57;color:#ffc2cc;border-radius:50%}
+.dock[data-style="rubi"] .mid{color:#ff93a5}
+.dock[data-style="obsidiana"] .up{background:linear-gradient(145deg,#3a424e,#0a0c10);border:1px solid #d7dee8;color:#f2f5f9;border-radius:13px;box-shadow:0 12px 26px #000c}
+.dock[data-style="obsidiana"] .down{background:linear-gradient(145deg,#171b21,#05070a);border:1px solid #5b6775;color:#d7dee8;border-radius:13px}
+.dock[data-style="obsidiana"] .mid{color:#d7dee8}
+.dock[data-style="galaxia"] .up{background:linear-gradient(135deg,#c99cff,#6ee7ff,#ff7ac6);border:1px solid #fff;color:#160a33;border-radius:50%;box-shadow:0 0 26px #c99cff77,0 10px 24px #000a}
+.dock[data-style="galaxia"] .down{background:linear-gradient(145deg,#1b1033,#081426);border:2px solid #8f7bff;color:#dccbff;border-radius:50%}
+.dock[data-style="galaxia"] .mid{color:#dccbff}
+.rgb-active .dock[data-style="prisma"],.rgb-active .dock[data-style="halo"],.rgb-active .dock[data-style="galaxia"]{animation:nivoRainbow var(--rgbDuration) linear infinite}
+@media(prefers-reduced-motion:reduce){.rgb-active .dock[data-style="prisma"],.rgb-active .dock[data-style="halo"],.rgb-active .dock[data-style="galaxia"]{animation-duration:24s}}
 </style></head><body><main>
-<header><div class="logo">◖</div><div><b>NIVO</b><small>CONTROLE DE VOLUME</small></div><span>CONCEITO 0.4</span></header>
+<header><div class="logo">◖</div><div><b>NIVO</b><small>CONTROLE DE VOLUME</small></div><span>VERSÃO 0.7.2</span></header>
 <div class="eyebrow">MENOS BOTÕES. MAIS CONTROLE.</div>
 <h1>O volume na<br/>ponta do dedo.</h1>
-<p><b>+ e −</b> sempre visíveis. Agora com 12 designs, além de tamanho, distância e RGB animado. Botões livres, sem barra e sem moldura, presos na lateral. Cada toque anda 1%. Arraste pelo percentual para trocar de lado ou toque para abrir o painel completo.</p>
+<p><b>+ e −</b> sempre visíveis. Agora com 23 designs, além de tamanho, distância e RGB animado. Botões livres, sem barra e sem moldura, presos na lateral. Cada toque anda 1%. Arraste pelo percentual para trocar de lado ou toque para abrir o painel completo.</p>
 <section class="stage"><div class="kicker">PRÉVIA INTERATIVA • VOLUME SIMULADO</div><div class="center"><div class="dock" data-style="glass"><button class="up" data-action="plus">+</button><div class="mid" data-value>63%</div><button class="down" data-action="minus">−</button></div></div></section>
 <div class="card"><div class="row"><div><strong>Botões flutuantes</strong><div class="muted">Aparecerão por cima desta página</div></div><button id="show">Ativar</button></div></div>
 <h2>Personalização</h2><div class="card"><strong>Cor de destaque</strong><div class="colors"><button class="active" style="background:#65ddfd" data-color="#65ddfd"></button><button style="background:#528dff" data-color="#528dff"></button><button style="background:#b39aff" data-color="#b39aff"></button><button style="background:#ffad73" data-color="#ffad73"></button><button style="background:#75e7b6" data-color="#75e7b6"></button></div>
@@ -89,12 +139,23 @@ main{max-width:490px;margin:auto}header{display:flex;gap:12px;align-items:center
 <button class="variant" data-style="synthwave">☾ Synthwave</button>
 <button class="variant" data-style="pearl">◍ Pearl</button>
 <button class="variant" data-style="pixel">▣ Pixel</button>
-<button class="variant" data-style="candy">♥ Candy</button></div>
+<button class="variant" data-style="candy">♥ Candy</button>
+<button class="variant" data-style="neon-gelo">◇ Néon gelo</button>
+<button class="variant" data-style="neon-violeta">✧ Néon violeta</button>
+<button class="variant" data-style="neon-lima">△ Néon lima</button>
+<button class="variant" data-style="prisma">⬢ Prisma RGB</button>
+<button class="variant" data-style="halo">◎ Halo RGB</button>
+<button class="variant" data-style="ouro">♛ Ouro VIP</button>
+<button class="variant" data-style="safira">◆ Safira</button>
+<button class="variant" data-style="esmeralda">⬣ Esmeralda</button>
+<button class="variant" data-style="rubi">♦ Rubi</button>
+<button class="variant" data-style="obsidiana">⬟ Obsidiana</button>
+<button class="variant" data-style="galaxia">✺ Galáxia</button></div>
 <label class="switchline"><input type="checkbox" id="rgbOn" checked> Animação RGB contínua</label>
 <label>Velocidade <span id="speedlabel">8 s / ciclo</span><input type="range" id="speed" min="3" max="20" value="8"></label>
-<div class="muted">Os 12 temas alteram bordas, formas, gradientes e contraste. O RGB fica animado no estilo RGB ∞ enquanto a prévia está visível. Você pode desligá-lo a qualquer momento.</div>
+<div class="muted">Os 23 temas alteram bordas, formas, gradientes e contraste. A luz RGB fica animada nos estilos RGB ∞, Prisma RGB, Halo RGB e Galáxia enquanto a prévia está visível. Você pode desligá-lo a qualquer momento.</div>
 </div>
-<p class="fine">Demonstração visual. O volume do celular não é modificado por esta página. No APK Android, os botões usam o controle de áudio do sistema. APK ainda não publicado.</p>
+<p class="fine">Demonstração visual. O volume do celular não é modificado por esta página. No APK Android, os botões usam o controle de áudio do sistema. Atualize direto pelo aplicativo, em Aplicativo &gt; Atualizar aplicativo.</p>
 </main>
 <div class="overlay" id="overlay"><div class="dock" data-style="glass"><button class="up" data-action="plus" aria-label="Aumentar volume">+</button><div class="mid" data-value id="handle" title="Arrastar para mover • tocar para painel">63%</div><button class="down" data-action="minus" aria-label="Diminuir volume">−</button></div>
 <div class="panel"><div class="row"><strong style="color:var(--c)">N I V O</strong><button id="close">×</button></div><label>Categoria <select id="stream"><option>Mídia</option><option>Toque</option><option>Notificações</option><option>Alarme</option></select></label><label>Volume <span data-value>63%</span><input type="range" id="volume" min="0" max="100" value="63"></label><div class="row"><button data-action="minus">−</button><button data-action="plus">+</button></div></div></div>
