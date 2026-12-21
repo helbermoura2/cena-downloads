@@ -2,7 +2,14 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.49
+
+- Republicação dos cartões de sugestão inteiros: a release 0.28.48 saiu com o APK da 0.28.47 renomeado (workflow pinando a fonte antiga) e o atualizador recusou por versionCode igual. Esta versão entrega o conteúdo de verdade e separa os motivos de recusa do atualizador.
+- Fonte: revisão `5a2bd8ee63b58853008f66128daa851fa3261447` de `helbermoura2/teclado-br`.
+
 ## 0.28.48
+
+- Nota: esta release saiu com o APK da 0.28.47 renomeado; substituída pela 0.28.49.
 
 - Cartões de sugestão inteiros no Semelhantes, Descobrir e Para você.
 - Fonte: revisão `f11a81bb17f9bb364449bc2da47b354b00ad9fa2` de `helbermoura2/teclado-br`.

@@ -1,3 +1,3 @@
-CENA IA 0.28.48
-source=f11a81bb17f9bb364449bc2da47b354b00ad9fa2
-Cartões de sugestão inteiros: Semelhantes, Descobrir e Para você na largura real do cartão do trilho.
+CENA IA 0.28.49
+source=5a2bd8ee63b58853008f66128daa851fa3261447
+Republicação dos cartões inteiros: a 0.28.48 saiu com o APK da 0.28.47 renomeado e o atualizador recusou por versionCode igual.
