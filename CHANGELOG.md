@@ -2,6 +2,11 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.48
+
+- Cartões de sugestão inteiros no Semelhantes, Descobrir e Para você.
+- Fonte: revisão `f11a81bb17f9bb364449bc2da47b354b00ad9fa2` de `helbermoura2/teclado-br`.
+
 ## 0.28.47
 
 - Fonte: revisão `033d2c45c288c5b0b25fe7319ec38d3117e4988d` de `helbermoura2/teclado-br`.
