@@ -325,4 +325,4 @@ jobs:
             env:
               GH_TOKEN: ${{ github.token }}
             run: |
-              gh release create v0.28.48 /tmp/CENA-0.28.48-novo.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'CENA IA 0.28.48' --notes-file source/cena/docs/CENA-0.28.48.md --latest
+              curl -fL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/CHANGELOG.md" -o /tmp/CHANGELOG.md && gh release create v0.28.48 /tmp/CENA-0.28.48-novo.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'CENA IA 0.28.48' --notes-file /tmp/CHANGELOG.md --latest
