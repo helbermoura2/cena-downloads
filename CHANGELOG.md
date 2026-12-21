@@ -2,6 +2,12 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.50
+
+- Gemini com piso de seis escolhas: o Worker no ar ainda pedia "até cinco" e devolveu só duas; o app completa a seleção entre os candidatos restantes respeitando o teto de 20 por consulta.
+- "Escolhas do Gemini" em lista separada das "Sugestões do CENA", sem completar nem misturar com o catálogo local.
+- Fonte: revisão `16d03750ee14824b5ee4923f6fce824d99a5db3e` de `helbermoura2/teclado-br`.
+
 ## 0.28.49
 
 - Republicação dos cartões de sugestão inteiros: a release 0.28.48 saiu com o APK da 0.28.47 renomeado (workflow pinando a fonte antiga) e o atualizador recusou por versionCode igual. Esta versão entrega o conteúdo de verdade e separa os motivos de recusa do atualizador.
