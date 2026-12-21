@@ -4,5 +4,5 @@
   "apkUrl": "https://github.com/helbermoura2/cena-downloads/releases/download/nivo-v0.6.0/NIVO-Volume-0.6.0.apk",
   "notes": "NIVO 0.6.0 oficial. Botões separados, barra lateral de volume e novos estilos néon. Instalações de teste podem exigir reinstalação devido à diferença de assinatura.",
   "sha256": "2417f366439295ed5c575a893a20bbb9d84b6a91f41e387cdfd70af691b0a1bb",
-  "certificateSha256": "9cd5ea630a85a8122dfce43c6885ab41c1a0a363fccbb411ffd418bb49425f4f"
+  "certificateSha256": "460ed8475fadc43c12e4453a40605cb672cac020b1c5c070e15ef0ebc96e9eec"
 }
