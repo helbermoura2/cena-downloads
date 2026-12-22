@@ -2,6 +2,13 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.51
+
+- Cada Sugestão do CENA com motivo próprio (tema, gêneros e trecho real da sinopse), nunca a mesma frase genérica repetida.
+- Gemini complementa só com títulos novos, sem repetir os das Sugestões do CENA, completando o piso de seis.
+- Botão direto "+ Quero assistir" nas duas listas, com estado Na sua lista/Já assistiu.
+- Fonte: revisão `b2b7dc3e475c4b8d2d9a1bf1a66b886ca9300b61` de `helbermoura2/teclado-br`.
+
 ## 0.28.50
 
 - Gemini com piso de seis escolhas: o Worker no ar ainda pedia "até cinco" e devolveu só duas; o app completa a seleção entre os candidatos restantes respeitando o teto de 20 por consulta.
