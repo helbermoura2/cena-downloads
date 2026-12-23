@@ -2,6 +2,11 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.53
+
+- Refinar usa a Alberta como IA principal, com o Gemini só de reserva.
+- Fonte: revisão `dd41da8d85f511e0497afec0c5458c6ab0d80641` de `helbermoura2/teclado-br`.
+
 ## 0.28.52
 
 - Escolhas do Gemini completam o piso de seis sem repetir as Sugestões do CENA: pool de candidatos ampliado e complementação com novas tentativas quando a resposta vem curta ou com item inválido.
