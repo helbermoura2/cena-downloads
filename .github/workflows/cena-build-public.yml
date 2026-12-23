@@ -295,7 +295,7 @@ jobs:
             run: |
               rm -f app/src/main/assets/models/clip-vision.onnx
               gradle --no-daemon -PcenaAbi=arm64-v8a -PcenaEdition=next assembleRelease
-              cp app/build/outputs/apk/release/app-release.apk /tmp/CENA-0.28.53-novo.apk && "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging /tmp/CENA-0.28.53-novo.apk > /tmp/cena-badging.txt && head -n 1 /tmp/cena-badging.txt && grep -E "^package: .*versionCode='120' .*versionName='0\.28\.52'" /tmp/cena-badging.txt
+              cp app/build/outputs/apk/release/app-release.apk /tmp/CENA-0.28.53-novo.apk && "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging /tmp/CENA-0.28.53-novo.apk > /tmp/cena-badging.txt && head -n 1 /tmp/cena-badging.txt && grep -E "^package: .*versionCode='120' .*versionName='0\.28\.53'" /tmp/cena-badging.txt
           - name: Verificar conteúdo e assinatura
             working-directory: source/cena
             run: |
