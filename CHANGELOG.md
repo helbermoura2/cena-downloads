@@ -2,6 +2,12 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.53
+
+- Alberta no Refinar: o botão virou "Refinar com a Alberta" — ela entende o estilo do título escolhido (temas, gêneros, direção/elenco, época, nota) e escolhe no aparelho, sem custo, pelo menos seis títulos novos com motivo específico por título, sem repetir as Sugestões do CENA e respeitando o perfil de gosto salvo.
+- Cascata gratuita: Alberta local primeiro; Gemini só de reserva se faltar título para o piso de seis. Botão "+ Quero assistir" direto nas duas listas.
+- Fonte: revisão `dd41da8d85f511e0497afec0c5458c6ab0d80641` de `helbermoura2/teclado-br`.
+
 ## 0.28.52
 
 - Escolhas do Gemini completam o piso de seis sem repetir as Sugestões do CENA: pool de candidatos ampliado e complementação com novas tentativas quando a resposta vem curta ou com item inválido.
