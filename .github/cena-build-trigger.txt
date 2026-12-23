@@ -1,3 +1,3 @@
-CENA IA 0.28.51
-source=b2b7dc3e475c4b8d2d9a1bf1a66b886ca9300b61
-Gemini com piso de seis escolhas e lista separada das sugestões do CENA.
+CENA IA 0.28.52
+source=a11e9c55d68abb9740d43090a11415ed5ad3503a
+Gemini completa piso de seis sem repetir o CENA.

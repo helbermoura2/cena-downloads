@@ -2,6 +2,11 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.52
+
+- Escolhas do Gemini completam o piso de seis sem repetir as Sugestões do CENA: pool de candidatos ampliado e complementação com novas tentativas quando a resposta vem curta ou com item inválido.
+- Fonte: revisão `a11e9c55d68abb9740d43090a11415ed5ad3503a` de `helbermoura2/teclado-br`.
+
 ## 0.28.51
 
 - Cada Sugestão do CENA com motivo próprio (tema, gêneros e trecho real da sinopse), nunca a mesma frase genérica repetida.
