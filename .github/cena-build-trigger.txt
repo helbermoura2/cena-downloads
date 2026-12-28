@@ -1,3 +1,3 @@
-CENA IA 0.28.53
-source=dd41da8d85f511e0497afec0c5458c6ab0d80641
-Alberta no Refinar, Gemini só de reserva.
+CENA IA 0.28.54
+source=526dc34498234629fb73339336d95155838ed6e4
+Refinar 90 Decibeis pool reserva + botao Nao assisti.
