@@ -2,6 +2,12 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.54
+
+- Refinar não zera mais quando Sugestões têm um título: temas humanos e pool reserva garantem pelo menos seis escolhas específicas sem repetir.
+- Ficha Assistido ganha botão Não assisti, desfazendo para Quero assistir.
+- Fonte: revisão `526dc34498234629fb73339336d95155838ed6e4` de `helbermoura2/teclado-br`.
+
 ## 0.28.53
 
 - Refinar usa a Alberta como IA principal, com o Gemini só de reserva.
