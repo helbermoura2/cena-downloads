@@ -1,3 +1,5 @@
 CENA IA 0.28.54
 source=526dc34498234629fb73339336d95155838ed6e4
 Refinar 90 Decibeis pool reserva + botao Nao assisti.
+
+attempt=2 fix trava versionName
