@@ -5,7 +5,7 @@ Histórico das versões publicadas neste repositório de distribuição.
 ## 0.28.55
 
 - Alberta do CENA viva na tela inicial e no Refinar, de short e jaqueta roxa sem manga, animada de verdade enquanto na tela: respiração, peso, balanço e falas trocando.
-- Fonte: revisão `dc560e2724b600f098cdb456cc3ebf791d7f524c` de `helbermoura2/teclado-br`.
+- Fonte: revisão `163eaeda789e1d6d04d103dd5f4b5bd332dcca49` de `helbermoura2/teclado-br`.
 
 ## 0.28.54
 

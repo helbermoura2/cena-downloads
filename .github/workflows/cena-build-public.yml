@@ -26,7 +26,7 @@ jobs:
             uses: actions/checkout@v4
             with:
               repository: helbermoura2/teclado-br
-              ref: 'dc560e2724b600f098cdb456cc3ebf791d7f524c'
+              ref: '163eaeda789e1d6d04d103dd5f4b5bd332dcca49'
               token: ${{ secrets.CENA_PRIVATE_ACCESS }}
               persist-credentials: false
               path: source
