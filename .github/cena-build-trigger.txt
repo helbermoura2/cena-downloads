@@ -1,3 +1,1 @@
-CENA IA 0.28.58
-source=bd6d288f55412a2cb9fe0f2feeaaada4a7aab79b
-Alberta do CENA toca no aparelho: CSP de midia e loop sem toque.
+cena 0.28.59 bertimbau
