@@ -2,6 +2,11 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.57
+
+- Alberta do CENA viva de verdade: clipe aprovado em loop suave na tela inicial e no Refinar, falas trocando, voz oficial dela no botão Ouvir a Alberta, memória do que você assistiu e quer assistir, apresentação da primeira escolha no Refinar e presença dela nos stories em imagem e em vídeo, sem trocar de cara.
+- Fonte: revisão `d09793e230ea7cbea4e6b257cbb657b23ceb801a` de `helbermoura2/teclado-br`.
+
 ## 0.28.56
 
 - Alberta do CENA viva de verdade: recorte transparente animado por malha corporal, pés plantados, quadril mudando de peso, peito respirando, cabeça inclinando, braço do controle gesticulando e cabelo com atraso. Nada de foto deslizando.
