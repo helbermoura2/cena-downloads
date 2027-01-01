@@ -1,8 +1,8 @@
 {
-  "versionCode": 265,
-  "versionName": "2.2.0-beta223",
-  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta223/MosaicoTV-beta223.apk",
-  "sha256": "2f3e2f950b6e9f1c53b2ee7be6809268c0d1ee499c022842cd6aa056a202b920",
-  "notes": "beta223: L recolhe o conteudo do Cobalt sem cortar a imagem",
-  "publishedAt": "2027-01-01T20:06:40Z"
+  "versionCode": 266,
+  "versionName": "2.2.0-beta224",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta224/MosaicoTV-beta224.apk",
+  "sha256": "cf5f3d56e7b5e8cdbc5510135e487152b324c8619df1762a02afe58932bde681",
+  "notes": "beta224: L em pe 16:9, quadra anti-robo tocavel, saida do Cobalt e atualizacao automatica",
+  "publishedAt": "2027-01-01T21:25:47Z"
 }
