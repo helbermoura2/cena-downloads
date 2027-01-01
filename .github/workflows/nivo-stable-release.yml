@@ -27,7 +27,7 @@ jobs:
       NIVO_KEY_PASS: ${{ secrets.NIVO_KEY_PASS }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Exigir assinatura persistente privada
         if: ${{ ! inputs.sign_locally }}
         shell: bash
@@ -151,7 +151,7 @@ jobs:
     if: github.repository == 'helbermoura2/cena-downloads' && github.ref_name == 'main' && inputs.publish_local_060
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: '041193444c56aeed200c692effaad19b229d93cc'
       - name: Publicar APK local verificado
