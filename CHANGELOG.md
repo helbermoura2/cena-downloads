@@ -2,6 +2,11 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.56
+
+- Alberta do CENA viva de verdade: recorte transparente animado por malha corporal, pés plantados, quadril mudando de peso, peito respirando, cabeça inclinando, braço do controle gesticulando e cabelo com atraso. Nada de foto deslizando.
+- Fonte: revisão `5e66e0d4db24c5683b819e3a22594ddc4b3f9729` de `helbermoura2/teclado-br`.
+
 ## 0.28.55
 
 - Alberta do CENA viva na tela inicial e no Refinar, de short e jaqueta roxa sem manga, animada de verdade enquanto na tela: respiração, peso, balanço e falas trocando.
