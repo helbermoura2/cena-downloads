@@ -2,6 +2,11 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.59
+
+- BERTimbau brasileiro nos Semelhantes: o CENA entende o pedido livre em português pelo significado, mesmo sem a palavra exata na sinopse em inglês, e ordena as sugestões também pela proximidade de significado com o título e com o pedido. Modelo destilado no aparelho, sem custo e sem internet para essa parte.
+- Fonte: revisão `509bc5fe00c6db9f069fc5749c6cedfe23691d61` de `helbermoura2/teclado-br`.
+
 ## 0.28.58
 
 - Correção da Alberta do CENA no aparelho: a política de segurança bloqueava o clipe e a voz embutidos e o reprodutor exigia toque, então ela ficava parada no cartaz e sem voz. Agora o clipe em loop toca sozinho, a voz dela toca no botão e o story em vídeo grava com ela se mexendo.
