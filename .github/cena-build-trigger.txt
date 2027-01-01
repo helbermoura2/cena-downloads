@@ -1,5 +1,3 @@
-CENA IA 0.28.55
-source=4000a31bf65580657d00e2b5e9be5390ccc75dcc
-Alberta do CENA viva na home e no Refinar, animacao visivel.
-
-retry-trava-0.28.55
+CENA IA 0.28.56
+source=5e66e0d4db24c5683b819e3a22594ddc4b3f9729
+Alberta do CENA viva de verdade por malha corporal, pes plantados.
