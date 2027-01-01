@@ -2,6 +2,11 @@
 
 Histórico das versões publicadas neste repositório de distribuição.
 
+## 0.28.58
+
+- Correção da Alberta do CENA no aparelho: a política de segurança bloqueava o clipe e a voz embutidos e o reprodutor exigia toque, então ela ficava parada no cartaz e sem voz. Agora o clipe em loop toca sozinho, a voz dela toca no botão e o story em vídeo grava com ela se mexendo.
+- Fonte: revisão `bd6d288f55412a2cb9fe0f2feeaaada4a7aab79b` de `helbermoura2/teclado-br`.
+
 ## 0.28.57
 
 - Alberta do CENA viva de verdade: clipe aprovado em loop suave na tela inicial e no Refinar, falas trocando, voz oficial dela no botão Ouvir a Alberta, memória do que você assistiu e quer assistir, apresentação da primeira escolha no Refinar e presença dela nos stories em imagem e em vídeo, sem trocar de cara.
