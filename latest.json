@@ -1,8 +1,8 @@
 {
-  "versionCode": 270,
-  "versionName": "2.2.0-beta228",
-  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta228/MosaicoTV-2.2.0-beta228.apk",
-  "sha256": "6abf189f91b48b24f6725705f39a225de69cfc344774f4dc1e05c771487d8b60",
-  "notes": "beta228: CNN Portugal retry IOL sem terminal, botao Mosaico so no celular, tarja temperatura no L sem cobrir quadras",
-  "publishedAt": "2027-01-02T02:36:00Z"
+  "versionCode": 271,
+  "versionName": "2.2.0-beta229",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta229/MosaicoTV-beta229.apk",
+  "sha256": "9d75b20c8fa789c74fe56b09b053686bcb7b292de7017bc43796e8bbc112409b",
+  "notes": "beta229: quadras nativas fora do Carregando infinito (prepare generico; CNN PT ja tocava), Cobalt TV Voltar vira miniplayer e Play volta a tela cheia, todas tarjas sobre Cobalt (resumo sismos meia-noite) e L preenche o retangulo sem faixa preta",
+  "publishedAt": "2027-01-02T03:44:00Z"
 }
