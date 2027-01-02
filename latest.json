@@ -1,8 +1,8 @@
 {
-  "versionCode": 274,
-  "versionName": "2.2.0-beta232",
-  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta232/MosaicoTV-beta232.apk",
-  "sha256": "752b821656fab3402827a2bb1f9f41a9ffe637bd60e57186914ff35a86b2fb20",
-  "notes": "beta232: tarja Argos sobre TizenTube Cobalt + icone miniplayer ao lado do Gostei (rota hash) + 5 canais de noticias do Ira oficiais (beta230) + icone miniplayer no Cobalt antes do dedo pra cima, focavel no controle Fire",
-  "publishedAt": "2027-01-02T05:57:00Z"
+  "versionCode": 275,
+  "versionName": "2.2.0-beta233",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta233/MosaicoTV-beta233.apk",
+  "sha256": "939271b7cce19d86d3dda05c629606f1268eeb6e32ea757fbe782b599e6f24d2",
+  "notes": "beta233: tarja Argos sobre TizenTube Cobalt + icone miniplayer ao lado do Gostei (rota hash) + 5 canais de noticias do Ira oficiais (beta230) + icone miniplayer no Cobalt antes do dedo pra cima, focavel no controle Fire",
+  "publishedAt": "2027-01-02T06:15:00Z"
 }
