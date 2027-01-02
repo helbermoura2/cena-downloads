@@ -1,8 +1,8 @@
 {
-  "versionCode": 276,
-  "versionName": "2.2.0-beta234",
-  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta234/MosaicoTV-2.2.0-beta234.apk",
-  "sha256": "327ccb8736ca89e8ae4802771e44cbe74f1d08d5fea6ae9575079664aea4cbe8",
-  "notes": "beta234: L no mosaico (tarja sem sobrepor) + icone miniplayer de reserva no Tizen",
-  "publishedAt": "2027-01-02T07:05:00Z"
+  "versionCode": 277,
+  "versionName": "2.2.0-beta235",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta235/MosaicoTV-2.2.0-beta235.apk",
+  "sha256": "505f0d29066a4b307451f084adfc1b41b2d1a124c40d778ecad55c108c614866",
+  "notes": "beta235: L forcado com evento ativo em todas superficies, icone miniplayer ao lado do gostei, sem caixa",
+  "publishedAt": "2027-01-02T07:39:00Z"
 }
