@@ -1,8 +1,8 @@
 {
-  "versionCode": 277,
-  "versionName": "2.2.0-beta235",
-  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta235/MosaicoTV-2.2.0-beta235.apk",
-  "sha256": "505f0d29066a4b307451f084adfc1b41b2d1a124c40d778ecad55c108c614866",
-  "notes": "beta235: L forcado com evento ativo em todas superficies, icone miniplayer ao lado do gostei, sem caixa",
-  "publishedAt": "2027-01-02T07:39:00Z"
+  "versionCode": 278,
+  "versionName": "2.2.0-beta236",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta236/MosaicoTV-2.2.0-beta236.apk",
+  "sha256": "c02da6ae5e4ae0ddfd163374eef5c6eaa1343e7fc6f2c2abbe23db60f06f310a",
+  "notes": "beta236: limpar loop L da beta235, restaurar ArgosWatchingGate e adicionar diagnostico HB/SHOW em Argos Orbis",
+  "publishedAt": "2027-01-02T08:22:30Z"
 }
