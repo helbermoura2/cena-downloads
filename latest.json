@@ -1,8 +1,8 @@
 {
-  "versionCode": 269,
-  "versionName": "2.2.0-beta227",
-  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta227/MosaicoTV-beta227.apk",
-  "sha256": "4348c9ed53f87cadd858fbd4bdb552891572da2e2f258d21d33464ee9455366f",
-  "notes": "beta227: Cobalt abre live e emergencia cai na live sem popup, L recolhe host inteiro, mapa nao cobre DETALHES",
-  "publishedAt": "2027-01-02T00:09:06Z"
+  "versionCode": 270,
+  "versionName": "2.2.0-beta228",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta228/MosaicoTV-2.2.0-beta228.apk",
+  "sha256": "6abf189f91b48b24f6725705f39a225de69cfc344774f4dc1e05c771487d8b60",
+  "notes": "beta228: CNN Portugal retry IOL sem terminal, botao Mosaico so no celular, tarja temperatura no L sem cobrir quadras",
+  "publishedAt": "2027-01-02T02:36:00Z"
 }
