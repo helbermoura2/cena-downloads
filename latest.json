@@ -1,8 +1,8 @@
 {
-  "versionCode": 271,
-  "versionName": "2.2.0-beta229",
-  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta229/MosaicoTV-beta229.apk",
-  "sha256": "9d75b20c8fa789c74fe56b09b053686bcb7b292de7017bc43796e8bbc112409b",
-  "notes": "beta229: quadras nativas fora do Carregando infinito (prepare generico; CNN PT ja tocava), Cobalt TV Voltar vira miniplayer e Play volta a tela cheia, todas tarjas sobre Cobalt (resumo sismos meia-noite) e L preenche o retangulo sem faixa preta",
-  "publishedAt": "2027-01-02T03:44:00Z"
+  "versionCode": 273,
+  "versionName": "2.2.0-beta231",
+  "apkUrl": "https://github.com/helbermoura2/mosaico-tv/releases/download/mosaico-v2.2.0-beta231/MosaicoTV-beta231.apk",
+  "sha256": "dbcef0578922d6984c0276d14637aab69d03239cdf6e1e7371c41fb07bbcc07a",
+  "notes": "beta231: 5 canais de noticias do Ira oficiais (beta230) + icone miniplayer no Cobalt antes do dedo pra cima, focavel no controle Fire",
+  "publishedAt": "2027-01-02T05:23:00Z"
 }
